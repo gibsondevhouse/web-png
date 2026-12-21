@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+.output/
+.wxt/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Logs and local environment files
+*.log
+npm-debug.log*
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local tool metadata
+.freebuff/
+.impeccable/
+
+# Third-party reference UI and screenshots.
+# Kept out of Git until redistribution rights are confirmed.
+linear-design-system/
