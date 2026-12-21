@@ -1,6 +1,25 @@
 import { defineBackground } from 'wxt/utils/define-background';
+import { browser } from 'wxt/browser';
 
-// Scaffold entrypoint only. Campaign 003 adds capture coordination listeners.
+import { createChromeCaptureBrowserAdapter } from '../lib/capture/browser-adapter';
+import { CaptureCoordinator } from '../lib/capture/coordinator';
+import { CaptureJobStore } from '../lib/storage/jobs';
+
+// M1 background coordinator: toolbar action and Alt+Shift+P start one capture job at a time.
 export default defineBackground(() => {
-  // No listeners yet: this keeps the MV3 service worker minimal for manifest generation.
+  const store = new CaptureJobStore();
+  const coordinator = new CaptureCoordinator({
+    browser: createChromeCaptureBrowserAdapter(),
+    store,
+  });
+
+  void coordinator.reconcileOnStartup();
+
+  browser.action.onClicked.addListener(() => {
+    void coordinator.startCapture();
+  });
+
+  browser.commands.onCommand.addListener((command) => {
+    if (command === 'capture-page') void coordinator.startCapture();
+  });
 });
