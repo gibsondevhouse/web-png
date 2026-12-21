@@ -1,7 +1,7 @@
 # Stage 001: Opaque-ID preview tab, accessible status/error UI, and blob Save PNG
 
 - Campaign: [004](../004-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: none
 - Line budget: 650 lines
 
@@ -44,7 +44,9 @@ Build the M1 preview tab (`entrypoints/preview/`) and extension-page blob `Save 
 
 ## Evidence
 
-- _Pending execution._
+- Part 001 (2026-12-21): Added `entrypoints/preview/index.html`, `entrypoints/preview/styles.css`, and `entrypoints/preview/main.ts` loading opaque-ID captures from IndexedDB with accessible `role="alert"` error states, recovery suggestions, and keyboard focus styles.
+- Part 002 (2026-12-21): Added `lib/export/blob-download.ts` (`resolvePreviewState`, `buildPngFilename`, `downloadPngBlob`) with PNG signature validation, fail-closed `SAVE_FAILED` guards, and deferred idempotent blob URL revocation wired into `entrypoints/preview/main.ts`.
+- Part 003 (2026-12-21): Added `lib/export/__tests__/blob-download.test.ts` (6 tests); full `format:check`, `lint`, `typecheck`, `vitest run` (86 tests), `wxt build`, `wxt zip`, and `check-manifest-permissions.mjs` pass.
 
 ## Risks and rollback
 
@@ -55,6 +57,6 @@ Build the M1 preview tab (`entrypoints/preview/`) and extension-page blob `Save 
 
 Parts register: [004-0001-parts.md](004-0001-parts.md)
 
-- [ ] 001: Build opaque-job-ID preview page with accessible status/error states, recovery suggestions, and keyboard focus (~250 lines)
-- [ ] 002: Implement extension-page blob Save PNG export with safe blob URL lifecycle and fail-closed guards (~210 lines)
-- [ ] 003: Add unit tests for preview state/error rendering and blob download lifecycle (~190 lines)
+- [x] 001: Build opaque-job-ID preview page with accessible status/error states, recovery suggestions, and keyboard focus (~250 lines)
+- [x] 002: Implement extension-page blob Save PNG export with safe blob URL lifecycle and fail-closed guards (~210 lines)
+- [x] 003: Add unit tests for preview state/error rendering and blob download lifecycle (~190 lines)

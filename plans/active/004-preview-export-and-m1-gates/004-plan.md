@@ -5,9 +5,9 @@
 - Milestone: M1 — Prove capture
 - Domain: ui-export-and-editor
 - Lifecycle: validation
-- Status: draft
+- Status: active
 - Owner: agent (approval authority: repository owner)
-- Source revision: N/A (git not yet initialized)
+- Source revision: `e632eb0` (`campaign/003-vertical-capture-pipeline`)
 - Target: `entrypoints/preview/`, `lib/export/`, Playwright fixtures & E2E suite, Windows Chrome Stable smoke test
 - Branch or PR: `campaign/004-preview-export-and-m1-gates`
 - Depends on: 001, 003
