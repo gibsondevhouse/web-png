@@ -3,6 +3,8 @@ import { isJobId, type JobId } from './types';
 
 export const SETTLE_POLL_MS = 50;
 export const STABLE_SAMPLES_REQUIRED = 2;
+/** Upper bound for the post-settle paint wait so hidden tabs (no animation frames) return to identity checks. */
+export const PAINT_FALLBACK_MS = 100;
 /** Longer than the maximum SCROLL_AND_SETTLE timeout, so an active settle never trips it. */
 export const DEFAULT_DRIVER_FAILSAFE_MS = 60_000;
 
@@ -34,6 +36,8 @@ export interface PageDriverHost {
   setScrollBehavior(value: string, priority: string): void;
   now(): number;
   sleep(ms: number): Promise<void>;
+  /** Resolve after the page presented a frame at the current scroll offset, or after a bounded wait. */
+  nextPaint(): Promise<void>;
 }
 
 export interface TimerHandle {
@@ -162,6 +166,9 @@ export class PageDriver {
       const reachedTarget =
         Math.abs(current.scrollX) <= 1 && Math.abs(current.scrollY - expectedY) <= 1;
       if (stableSamples >= STABLE_SAMPLES_REQUIRED && reachedTarget) {
+        // captureVisibleTab reads the last presented frame; wait for a paint at the new offset.
+        await this.#host.nextPaint();
+        if (this.#cleanedUp) throw new CaptureJobError('CANCELED');
         this.#touch();
         return { scrollX: current.scrollX, scrollY: current.scrollY };
       }
@@ -265,6 +272,12 @@ export function createDomPageDriverHost(): PageDriverHost {
       };
     },
     scrollTo(x: number, y: number): void {
+      const root = document.documentElement as HTMLElement | null;
+      if (root !== null) {
+        // Blink can use a stale computed scroll-behavior when scrollTo() runs in the same task
+        // as the inline style change; resolving the computed value flushes the style first.
+        void getComputedStyle(root).scrollBehavior;
+      }
       window.scrollTo(x, y);
     },
     getScrollBehavior(): StyleSnapshot {
@@ -285,6 +298,22 @@ export function createDomPageDriverHost(): PageDriverHost {
     },
     sleep(ms: number): Promise<void> {
       return new Promise((resolve) => setTimeout(resolve, ms));
+    },
+    nextPaint(): Promise<void> {
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = (): void => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(fallback);
+          resolve();
+        };
+        // Hidden tabs do not run animation frames; the fallback still lets the caller re-check identity.
+        const fallback = setTimeout(finish, PAINT_FALLBACK_MS);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(finish);
+        });
+      });
     },
   };
 }
