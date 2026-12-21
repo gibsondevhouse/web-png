@@ -6,6 +6,11 @@ dist/
 coverage/
 *.tsbuildinfo
 
+# Playwright E2E output
+test-results/
+playwright-report/
+blob-report/
+
 # Logs and local environment files
 *.log
 npm-debug.log*
