@@ -51,3 +51,9 @@ jobs:
 
       - name: Verify manifest permissions
         run: node scripts/check-manifest-permissions.mjs
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: npm run test:e2e

@@ -323,6 +323,64 @@ export function readStore(target: Page | Worker): Promise<StoreSnapshot> {
   return evaluator.evaluate(readStoreInBrowser);
 }
 
+export interface SeedBlob {
+  blobKey: string;
+  jobId: string;
+  mimeType: 'image/png';
+  byteSize: number;
+  bytes: number[];
+}
+
+export interface SeedStore {
+  manifests: unknown[];
+  blobs: SeedBlob[];
+}
+
+async function seedStoreInBrowser(seed: SeedStore): Promise<void> {
+  const db = await new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open('web-png-captures', 1);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains('manifests')) {
+        database.createObjectStore('manifests', { keyPath: 'jobId' });
+      }
+      if (!database.objectStoreNames.contains('blobs')) {
+        const blobs = database.createObjectStore('blobs', { keyPath: 'blobKey' });
+        blobs.createIndex('jobId', 'jobId', { unique: false });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error('Failed to open capture database'));
+  });
+  try {
+    const tx = db.transaction(['manifests', 'blobs'], 'readwrite');
+    const manifests = tx.objectStore('manifests');
+    const blobs = tx.objectStore('blobs');
+    for (const manifest of seed.manifests) manifests.put(manifest);
+    for (const record of seed.blobs) {
+      blobs.put({
+        blobKey: record.blobKey,
+        jobId: record.jobId,
+        mimeType: record.mimeType,
+        byteSize: record.byteSize,
+        blob: new Blob([new Uint8Array(record.bytes)], { type: record.mimeType }),
+      });
+    }
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error ?? new Error('Seed transaction aborted'));
+      tx.onerror = () => reject(tx.error ?? new Error('Seed transaction failed'));
+    });
+  } finally {
+    db.close();
+  }
+}
+
+/** Write raw manifests and blobs into the extension IndexedDB store for cleanup/recovery tests. */
+export function seedStore(target: Page | Worker, seed: SeedStore): Promise<void> {
+  return evaluateWith(target, seedStoreInBrowser, seed);
+}
+
 export async function readExtensionInfo(extension: ExtensionHarness): Promise<ExtensionInfo> {
   return extension.sw.evaluate(async () => {
     const api = (globalThis as unknown as { chrome: ChromeTestApi }).chrome;
