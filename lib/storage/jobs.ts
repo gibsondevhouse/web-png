@@ -229,35 +229,74 @@ export class CaptureJobStore {
     });
   }
 
+  /** Single-transaction mutation that returns null when the job does not exist. */
+  async #mutateIfPresent(
+    jobId: JobId,
+    mutate: (manifest: JobManifest) => JobManifest,
+  ): Promise<JobManifest | null> {
+    const db = await this.#db();
+    const transaction = db.transaction(MANIFEST_STORE, 'readwrite');
+    try {
+      const store = transaction.objectStore(MANIFEST_STORE);
+      const current = decodeStoredManifest(await requestToPromise(store.get(jobId)));
+      if (current === null) {
+        await transactionDone(transaction);
+        return null;
+      }
+      const next = mutate(current);
+      if (next !== current) {
+        assertValidManifest(next);
+        await requestToPromise(store.put(next));
+      }
+      await transactionDone(transaction);
+      return next;
+    } catch (error) {
+      this.#handleWriteError(transaction, error);
+    }
+  }
+
   /** Move an active job to failed. Terminal jobs are returned unchanged (idempotent). */
   async failJob(jobId: JobId, code: ErrorCode, now: number): Promise<JobManifest | null> {
-    const current = await this.getJob(jobId);
-    if (current === null) return null;
-    if (isTerminalJobState(current.state)) return current;
-    return this.transitionJob(jobId, 'failed', now, { failure: toJobFailure(code) });
+    return this.#mutateIfPresent(jobId, (current) => {
+      if (isTerminalJobState(current.state)) return current;
+      return {
+        ...current,
+        state: 'failed',
+        failure: toJobFailure(code),
+        updatedAt: now,
+        heartbeatAt: now,
+        expiresAt: now + ORPHAN_JOB_TTL_MS,
+      };
+    });
   }
 
   /** Move an active job to canceled. Terminal jobs are returned unchanged (idempotent). */
   async cancelJob(jobId: JobId, now: number): Promise<JobManifest | null> {
-    const current = await this.getJob(jobId);
-    if (current === null) return null;
-    if (isTerminalJobState(current.state)) return current;
-    return this.transitionJob(jobId, 'canceled', now);
+    return this.#mutateIfPresent(jobId, (current) => {
+      if (isTerminalJobState(current.state)) return current;
+      return {
+        ...current,
+        state: 'canceled',
+        updatedAt: now,
+        heartbeatAt: now,
+        expiresAt: now + ORPHAN_JOB_TTL_MS,
+      };
+    });
   }
 
   /** Mark an interrupted non-terminal job as an explicit failure after worker restart. */
   async reconcileInterruptedJob(jobId: JobId, now: number): Promise<JobManifest | null> {
-    const current = await this.getJob(jobId);
-    if (current === null) return null;
-    if (isTerminalJobState(current.state)) return current;
-    return this.#mutateJob(jobId, (manifest) => ({
-      ...manifest,
-      state: 'failed',
-      failure: toJobFailure('CANCELED'),
-      updatedAt: now,
-      heartbeatAt: now,
-      expiresAt: now + ORPHAN_JOB_TTL_MS,
-    }));
+    return this.#mutateIfPresent(jobId, (current) => {
+      if (isTerminalJobState(current.state)) return current;
+      return {
+        ...current,
+        state: 'failed',
+        failure: toJobFailure('CANCELED'),
+        updatedAt: now,
+        heartbeatAt: now,
+        expiresAt: now + ORPHAN_JOB_TTL_MS,
+      };
+    });
   }
 
   /**

@@ -89,9 +89,16 @@ export class PngCompositor {
     if (!budget.ok) throw new CaptureJobError(budget.code);
     const factory = options.surfaceFactory ?? createOffscreenSurface;
     this.#plan = plan;
-    this.#surface = factory(plan.pixelWidth, plan.pixelHeight);
-    const context = this.#surface.getContext('2d', { alpha: false });
+    let surface: CompositorSurface;
+    let context: CompositorContext | null;
+    try {
+      surface = factory(plan.pixelWidth, plan.pixelHeight);
+      context = surface.getContext('2d', { alpha: false });
+    } catch (error) {
+      throw new CaptureJobError('ENCODE_FAILED', { cause: error });
+    }
     if (context === null) throw new CaptureJobError('ENCODE_FAILED');
+    this.#surface = surface;
     this.#context = context;
   }
 

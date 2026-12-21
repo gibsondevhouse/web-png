@@ -11,17 +11,29 @@ import {
 
 const INSTALL_KEY = '__webPngCaptureDriverV1';
 
+interface InstalledDriver {
+  reclaim(): void;
+}
+
 /**
  * Programmatically injected page driver. It measures the page, scrolls and
  * reports actual observed offsets, and restores the page on CLEANUP, cancel,
- * errors, or a bounded worker-disconnect fail-safe.
+ * errors, or a bounded worker-disconnect fail-safe. A fresh injection reclaims
+ * a stale driver left behind by a worker restart before installing itself.
  */
 export default defineUnlistedScript(() => {
   const scope = globalThis as unknown as Record<string, unknown>;
-  if (scope[INSTALL_KEY] === true) return;
-  scope[INSTALL_KEY] = true;
+  const existing = scope[INSTALL_KEY];
+  if (typeof existing === 'object' && existing !== null && 'reclaim' in existing) {
+    try {
+      (existing as InstalledDriver).reclaim();
+    } catch {
+      // The stale driver may already be detached.
+    }
+  }
 
   let guard: CaptureMessageGuard | null = null;
+  let installed: InstalledDriver | null = null;
 
   const listener = (
     raw: unknown,
@@ -41,10 +53,17 @@ export default defineUnlistedScript(() => {
     } catch {
       // The extension context may already be gone.
     }
-    if (scope[INSTALL_KEY] === true) delete scope[INSTALL_KEY];
+    if (installed !== null && scope[INSTALL_KEY] === installed) delete scope[INSTALL_KEY];
   }
 
   const driver = new PageDriver(createDomPageDriverHost(), { onFailSafeCleanup: detach });
+  installed = {
+    reclaim(): void {
+      driver.cleanup();
+      detach();
+    },
+  };
+  scope[INSTALL_KEY] = installed;
 
   async function handle(raw: unknown): Promise<PageDriverResponse> {
     if (guard === null) {

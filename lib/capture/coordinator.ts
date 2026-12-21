@@ -241,7 +241,12 @@ export class CaptureCoordinator {
         this.#startupSweep = null;
         await sweep;
       }
-      return await this.#runCapture();
+      try {
+        return await this.#runCapture();
+      } catch {
+        // Adapter failures before job creation never leave an owned job behind.
+        return { started: false, reason: 'UNSUPPORTED_PAGE' };
+      }
     } finally {
       this.#busy = false;
       this.#activeJobId = null;
@@ -305,9 +310,10 @@ export class CaptureCoordinator {
       );
       await this.#store.transitionJob(jobId, 'capturing', this.#clock.now());
 
+      await this.#throttle.waitForTurn();
       const initialScroll = await this.#scrollAndSettle(snapshot, jobId, 0);
       await this.#assertSourceUnchanged(snapshot);
-      const firstBitmap = await this.#captureSlice(snapshot);
+      const firstBitmap = await this.#captureSlice(snapshot, false);
       pendingBitmap = firstBitmap;
       await this.#assertSourceUnchanged(snapshot);
 
@@ -354,10 +360,11 @@ export class CaptureCoordinator {
         if (this.#cancelRequested) throw new CaptureJobError('CANCELED');
         const targetY = plan.stops[index];
         if (targetY === undefined) throw new CaptureJobError('PAGE_CHANGED');
+        await this.#throttle.waitForTurn();
         const observed = await this.#scrollAndSettle(snapshot, jobId, targetY);
         if (this.#cancelRequested) throw new CaptureJobError('CANCELED');
         await this.#assertSourceUnchanged(snapshot);
-        const bitmap = await this.#captureSlice(snapshot);
+        const bitmap = await this.#captureSlice(snapshot, false);
         pendingBitmap = bitmap;
         await this.#assertSourceUnchanged(snapshot);
         addSlice(bitmap, observed.scrollY, index);
@@ -460,14 +467,15 @@ export class CaptureCoordinator {
     }
   }
 
-  async #captureSlice(snapshot: SourceSnapshot): Promise<CompositorBitmap> {
+  async #captureSlice(snapshot: SourceSnapshot, waitFirst = true): Promise<CompositorBitmap> {
     let lastError: unknown = null;
     let rateLimited = false;
     for (let attempt = 0; attempt < MAX_CAPTURE_ATTEMPTS; attempt += 1) {
-      await this.#throttle.waitForTurn();
+      if (waitFirst || attempt > 0) await this.#throttle.waitForTurn();
       try {
         if (this.#cancelRequested) throw new CaptureJobError('CANCELED');
         const dataUrl = await this.#browser.captureVisibleTab(snapshot.windowId);
+        this.#throttle.markCaptured();
         return await this.#browser.decodeCapture(dataUrl);
       } catch (error) {
         if (error instanceof CaptureJobError) throw error;

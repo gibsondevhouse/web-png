@@ -35,4 +35,9 @@ export class CaptureThrottle {
     if (waitMs > 0) await this.#clock.sleep(waitMs);
     this.#nextAllowedAt = this.#clock.now() + this.#spacingMs;
   }
+
+  /** Extend spacing from the actual capture call so settle time cannot shrink it. */
+  markCaptured(): void {
+    this.#nextAllowedAt = Math.max(this.#nextAllowedAt, this.#clock.now() + this.#spacingMs);
+  }
 }
