@@ -11,15 +11,15 @@
 
 | Lane | Campaign | Stage | Part | Branch or PR | Files it touches | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | Stage 001 | Stage 001 `push-ready` (Parts 001–003 `pr-ready`); Stage 002 next | `campaign/002-wxt-foundation-and-contracts` | `scripts/check-manifest-permissions.mjs`, `.github/workflows/ci.yml`, `docs/architecture.md`, `CHANGELOG.md` | Stage 002: typed job state machine, message schema, manifest, and error contracts |
+| A | [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | Stage 003 | Stage 003 `push-ready` (Parts 001–003 `pr-ready`); all stages done | `campaign/002-wxt-foundation-and-contracts` | `lib/capture/`, `lib/imaging/`, `docs/architecture.md`, `CHANGELOG.md` | Review and merge Campaign 002; then start Campaign 003 against the contracts and geometry |
 
 ## Active campaigns
 
-- [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) — `M1`, Stage 001 in progress on `campaign/002-wxt-foundation-and-contracts`.
+- [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) — `M1`, all stages `push-ready`; Campaign 002 is `pr-ready` on `campaign/002-wxt-foundation-and-contracts`.
 
 ## Ready to start
 
-_None yet — `001` is audited on `campaign/001-reference-parity-matrix`; `003` waits on `002`; `004` waits on `001` and `003`._
+_None yet — `002` is `pr-ready` on `campaign/002-wxt-foundation-and-contracts`; `003` waits on `002`; `004` waits on `001` and `003`._
 
 ## Draft / Upcoming
 

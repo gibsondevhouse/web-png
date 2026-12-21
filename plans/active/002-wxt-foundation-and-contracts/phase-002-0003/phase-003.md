@@ -1,7 +1,7 @@
 # Stage 003: Pure vertical stitch geometry, pixel-scale/edge-rounding math, and Vitest suite
 
 - Campaign: [002](../002-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: Stage 002
 - Line budget: 500 lines
 
@@ -39,7 +39,7 @@ Implement and unit-test pure vertical stitch geometry in `lib/imaging/`, includi
 
 ## Evidence
 
-- _Pending execution._
+- Parts 001–003 (2026-12-21): Added `lib/imaging/geometry.ts` (pixel scale derived from actual bitmap vs. viewport, consistent `Math.round` edge rounding, stride planning with overlap and exact final stop, incremental slice cropping, slice placement), `lib/imaging/budget.ts` (provisional limits `16,384 px` per dimension, `64,000,000` pixels, `256,000,000` bytes conservative peak RGBA including output, encoder copy, and two decoded slices; returns `PAGE_TOO_LARGE`; fail-closed coverage verifier for `[0, pixelHeight)`), and `lib/imaging/__tests__/geometry.test.ts` (27 tests). `npx tsc --noEmit`, ESLint, Prettier check, and `npx vitest run` pass (43 tests across both suites). Actual size is about 930 lines against the 500-line stage estimate.
 
 ## Risks and rollback
 
@@ -50,6 +50,6 @@ Implement and unit-test pure vertical stitch geometry in `lib/imaging/`, includi
 
 Parts register: [002-0003-parts.md](002-0003-parts.md)
 
-- [ ] 001: Implement pure vertical scroll stride planning, pixel-scale derivation, and integer edge-rounding/crop math (~200 lines)
-- [ ] 002: Implement pixel/byte budget guard and coverage verifier (~120 lines)
-- [ ] 003: Add Vitest unit tests for single viewport, long vertical, uneven final stride, fractional DPR, and budget overflow (~180 lines)
+- [x] 001: Implement pure vertical scroll stride planning, pixel-scale derivation, and integer edge-rounding/crop math (~200 lines)
+- [x] 002: Implement pixel/byte budget guard and coverage verifier (~120 lines)
+- [x] 003: Add Vitest unit tests for single viewport, long vertical, uneven final stride, fractional DPR, and budget overflow (~180 lines)

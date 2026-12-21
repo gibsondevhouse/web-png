@@ -5,7 +5,7 @@
 - Milestone: M1 — Prove capture
 - Domain: extension-and-capture
 - Lifecycle: architecture
-- Status: active
+- Status: pr-ready
 - Owner: agent (approval authority: repository owner)
 - Source revision: `2be559b` (`main` baseline)
 - Target: repo root config, `wxt.config.ts`, minimal stub `entrypoints/background.ts`, `lib/capture/`, `lib/imaging/`, `.github/workflows/`, `docs/architecture.md`, `CHANGELOG.md`
@@ -62,10 +62,10 @@ Once merged, Campaigns 003 and 004 can build the runtime capture pipeline and pr
 
 ## Acceptance criteria
 
-- [ ] `tsc --noEmit`, ESLint, Prettier, Vitest, and WXT build/zip pass in CI and locally.
-- [ ] Generated `manifest.json` permission check passes in CI with only `activeTab` and `scripting` (and no `default_popup`).
-- [ ] Unit tests verify all job state transitions, message/error schemas, and vertical stitch geometry (one viewport, long vertical, uneven final stride, fractional DPR, budget limit).
-- [ ] `docs/architecture.md` and `CHANGELOG.md` are created and document the M1 boundaries, permissions, the `AGPL-3.0-only` project license, and bundled dependency license obligations.
+- [x] `tsc --noEmit`, ESLint, Prettier, Vitest, and WXT build/zip pass in CI and locally.
+- [x] Generated `manifest.json` permission check passes in CI with only `activeTab` and `scripting` (and no `default_popup`).
+- [x] Unit tests verify all job state transitions, message/error schemas, and vertical stitch geometry (one viewport, long vertical, uneven final stride, fractional DPR, budget limit).
+- [x] `docs/architecture.md` and `CHANGELOG.md` are created and document the M1 boundaries, permissions, the `AGPL-3.0-only` project license, and bundled dependency license obligations.
 
 ## Risks
 
@@ -78,12 +78,12 @@ Once merged, Campaigns 003 and 004 can build the runtime capture pipeline and pr
 
 ## Definition of done
 
-- [ ] Every acceptance criterion has evidence.
-- [ ] No placeholder or stub is presented as complete behavior.
-- [ ] No secrets or sensitive evidence are committed.
+- [x] Every acceptance criterion has evidence.
+- [x] No placeholder or stub is presented as complete behavior.
+- [x] No secrets or sensitive evidence are committed.
 
 ## Stages
 
 - [ ] [Stage 001: WXT MV3 scaffold, strict TS, lint/format, and CI permission gate](phase-002-0001/phase-001.md) (~550 lines)
-- [ ] [Stage 002: Typed job state machine, message schema, manifest, and error contracts](phase-002-0002/phase-002.md) (~550 lines)
-- [ ] [Stage 003: Pure vertical stitch geometry, pixel-scale/edge-rounding math, and Vitest suite](phase-002-0003/phase-003.md) (~500 lines)
+- [x] [Stage 002: Typed job state machine, message schema, manifest, and error contracts](phase-002-0002/phase-002.md) (~550 lines)
+- [x] [Stage 003: Pure vertical stitch geometry, pixel-scale/edge-rounding math, and Vitest suite](phase-002-0003/phase-003.md) (~500 lines)
