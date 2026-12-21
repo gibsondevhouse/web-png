@@ -1,5 +1,6 @@
 import { getErrorDefinition } from '../../lib/capture/errors';
 import { isJobId } from '../../lib/capture/types';
+import { downloadPngBlob, resolvePreviewState } from '../../lib/export/blob-download';
 import { CaptureJobStore } from '../../lib/storage/jobs';
 
 const statusPanel = document.getElementById('status-panel');
@@ -11,12 +12,6 @@ const metaEl = document.getElementById('meta');
 const saveButton = document.getElementById('save-png') as HTMLButtonElement | null;
 
 let previewObjectUrl: string | null = null;
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
 
 function showError(title: string, message: string, recovery: string): void {
   if (statusPanel) {
@@ -31,7 +26,7 @@ function showError(title: string, message: string, recovery: string): void {
   if (statusRecovery) statusRecovery.textContent = recovery;
 }
 
-function showReady(blob: Blob, width: number, height: number): void {
+function showReady(blob: Blob, summary: string): void {
   if (previewObjectUrl !== null) URL.revokeObjectURL(previewObjectUrl);
   previewObjectUrl = URL.createObjectURL(blob);
   if (previewFrame) {
@@ -47,8 +42,8 @@ function showReady(blob: Blob, width: number, height: number): void {
     previewFrame.hidden = false;
   }
   if (statusPanel) statusPanel.hidden = true;
-  if (metaEl) metaEl.textContent = `${width} × ${height} px • ${formatBytes(blob.size)}`;
-  if (saveButton) saveButton.disabled = true;
+  if (metaEl) metaEl.textContent = summary;
+  if (saveButton) saveButton.disabled = false;
 }
 
 async function initPreview(): Promise<void> {
@@ -66,62 +61,36 @@ async function initPreview(): Promise<void> {
   );
 
   const jobId = new URLSearchParams(window.location.search).get('job');
-  if (!isJobId(jobId)) {
-    showError(
-      'Capture unavailable',
-      'This preview link does not contain a valid capture ID.',
-      'Start a new capture from the toolbar or Alt+Shift+P.',
-    );
-    return;
-  }
-
   try {
-    const manifest = await store.getJob(jobId);
-    if (manifest === null || manifest.expiresAt <= Date.now()) {
-      showError(
-        'Capture expired or missing',
-        'This capture is no longer available in local storage.',
-        'Return to the page and start a new capture.',
-      );
+    const manifest = isJobId(jobId) ? await store.getJob(jobId) : null;
+    const ready =
+      isJobId(jobId) && manifest?.state === 'ready' ? await store.getReadyCapture(jobId) : null;
+
+    const state = resolvePreviewState({
+      jobId,
+      manifest: ready?.manifest ?? manifest,
+      blob: ready?.blob ?? null,
+    });
+
+    if (state.kind === 'error') {
+      showError(state.title, state.message, state.recovery);
       return;
     }
 
-    if (manifest.state === 'failed') {
-      const failure = manifest.failure ?? getErrorDefinition('ENCODE_FAILED');
-      showError('Capture failed', failure.message, failure.recovery);
-      return;
-    }
+    const baseSummary = `${state.dimensionsLabel} • ${state.sizeLabel}`;
+    showReady(state.blob, baseSummary);
 
-    if (manifest.state === 'canceled') {
-      const canceled = getErrorDefinition('CANCELED');
-      showError('Capture canceled', canceled.message, canceled.recovery);
-      return;
-    }
-
-    if (manifest.state !== 'ready') {
-      showError(
-        'Capture incomplete',
-        'This capture did not finish before the preview opened.',
-        'Return to the page and start a new capture.',
-      );
-      return;
-    }
-
-    const ready = await store.getReadyCapture(jobId);
-    if (ready === null || ready.manifest.pixelDimensions === null) {
-      showError(
-        'Capture data missing',
-        'The captured image could not be loaded from local storage.',
-        'Start a new capture from the toolbar or Alt+Shift+P.',
-      );
-      return;
-    }
-
-    showReady(
-      ready.blob,
-      ready.manifest.pixelDimensions.width,
-      ready.manifest.pixelDimensions.height,
-    );
+    saveButton?.addEventListener('click', () => {
+      void (async () => {
+        try {
+          const handle = await downloadPngBlob(state.manifest, state.blob);
+          if (metaEl) metaEl.textContent = `${baseSummary} • Saved ${handle.filename}`;
+        } catch {
+          const saveError = getErrorDefinition('SAVE_FAILED');
+          showError('Could not save PNG', saveError.message, saveError.recovery);
+        }
+      })();
+    });
   } catch {
     const fallback = getErrorDefinition('STORAGE_FULL');
     showError('Could not load capture', fallback.message, fallback.recovery);
