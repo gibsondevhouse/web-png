@@ -65,7 +65,7 @@ Before promoting campaigns to `ready`, verify (and make machine-checkable where 
 
 ## Execution rules
 
-- **Line-budget math:** Every stage (`phase-PPP.md`) and every part (`NNN-MMMM-parts.md`) must carry an explicit `- Line budget:` that sums cleanly to the campaign's total line budget (1,000–2,500 lines). Never invent local tool versions without running `<tool> --version` first.
+- **Line-budget math:** Every stage (`phase-PPP.md`) and every part (`NNN-MMMM-parts.md`) must carry an explicit `- Line budget:` that sums cleanly to the campaign's total line budget (1,000–2,500 lines). Generated lockfiles (`package-lock.json`) do not count toward line budgets. Never invent local tool versions without running `<tool> --version` first.
 - **Pre-execution preflight:** Run `env-preflight` before executing Stage 001 of any campaign.
 - **Bottom-up completion order:** Update status from the lowest level upward so each level only summarizes verified work below it:
   1. **Part:** set `Status: merged` (or `active` / `pr-ready`) in `NNN-MMMM-parts.md`, then tick `- [x]` in `phase-PPP.md`.

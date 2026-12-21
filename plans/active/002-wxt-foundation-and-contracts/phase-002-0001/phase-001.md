@@ -1,7 +1,7 @@
 # Stage 001: WXT MV3 scaffold, strict TS, lint/format, and CI permission gate
 
 - Campaign: [002](../002-plan.md)
-- Status: draft
+- Status: active
 - Depends on: none
 - Line budget: 550 lines
 
@@ -50,7 +50,7 @@ Initialize the strict TypeScript + WXT (vanilla template) MV3 workspace with com
 
 ## Evidence
 
-- _Pending execution._
+- Part 001 (2026-12-21): `env-preflight` recorded Node `v24.22.3`, npm `10.9.4`, Git `2.56.0.windows.2`, Windows 11 Home `10.0.26300`. `npx tsc --noEmit`, ESLint, Prettier check, `npx vitest run` (no tests; `passWithNoTests`), and `npx wxt build` all pass. Built `.output/chrome-mv3/manifest.json` declares permissions `["activeTab","scripting"]`, `action.default_title` only (no `default_popup`), command `capture-page` (`Alt+Shift+P`), and service worker `background.js`. Loading `.output/chrome-mv3` in Chromium `159.0.8154.6` starts the service worker and opens no extra extension pages. Stage 001 Parts 002–003 pending.
 
 ## Risks and rollback
 
@@ -61,6 +61,6 @@ Initialize the strict TypeScript + WXT (vanilla template) MV3 workspace with com
 
 Parts register: [002-0001-parts.md](002-0001-parts.md)
 
-- [ ] 001: Initialize WXT vanilla MV3 workspace, strict TypeScript, ESLint, Prettier, and Vitest (~220 lines)
+- [x] 001: Initialize WXT vanilla MV3 workspace, strict TypeScript, ESLint, Prettier, and Vitest (~220 lines)
 - [ ] 002: Add manifest permission verifier script and GitHub Actions CI workflow (~180 lines)
 - [ ] 003: Create initial docs/architecture.md and CHANGELOG.md documenting M1 boundaries and permissions (~150 lines)

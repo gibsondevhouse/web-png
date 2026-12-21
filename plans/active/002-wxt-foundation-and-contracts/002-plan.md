@@ -5,9 +5,9 @@
 - Milestone: M1 — Prove capture
 - Domain: extension-and-capture
 - Lifecycle: architecture
-- Status: draft
+- Status: active
 - Owner: agent (approval authority: repository owner)
-- Source revision: N/A (git not yet initialized)
+- Source revision: `2be559b` (`main` baseline)
 - Target: repo root config, `wxt.config.ts`, minimal stub `entrypoints/background.ts`, `lib/capture/`, `lib/imaging/`, `.github/workflows/`, `docs/architecture.md`, `CHANGELOG.md`
 - Branch or PR: `campaign/002-wxt-foundation-and-contracts`
 - Depends on: none

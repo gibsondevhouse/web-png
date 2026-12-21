@@ -1,0 +1,11 @@
+-the-dream/
+.freebuff/
+.impeccable/
+.output/
+.wxt/
+coverage/
+linear-design-system/
+node_modules/
+plans/
+LICENSE
+package-lock.json
