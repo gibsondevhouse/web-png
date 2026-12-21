@@ -11,7 +11,7 @@
 
 | Lane | Campaign | Stage | Part | Branch or PR | Files it touches | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | Stage 001 | Part 001 `pr-ready`; Part 002 next | `campaign/002-wxt-foundation-and-contracts` | `package.json`, `package-lock.json`, `tsconfig.json`, `wxt.config.ts`, `entrypoints/background.ts`, `eslint.config.mjs`, `.prettierrc`, `.prettierignore`, `vitest.config.ts` | Part 002: manifest permission verifier script and CI workflow |
+| A | [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | Stage 001 | Stage 001 `push-ready` (Parts 001–003 `pr-ready`); Stage 002 next | `campaign/002-wxt-foundation-and-contracts` | `scripts/check-manifest-permissions.mjs`, `.github/workflows/ci.yml`, `docs/architecture.md`, `CHANGELOG.md` | Stage 002: typed job state machine, message schema, manifest, and error contracts |
 
 ## Active campaigns
 
