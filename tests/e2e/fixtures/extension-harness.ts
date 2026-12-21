@@ -14,13 +14,14 @@ import { startFixtureServer } from './fixture-server';
 import { FIXTURE_SAMPLE_X, FIXTURE_VIEWPORT } from './markers';
 
 const EXTENSION_PATH = path.resolve('.output/chrome-mv3');
-const PREVIEW_PAGE_PART = '/preview.html?job=';
+const PREVIEW_PAGE_PATH = '/preview.html';
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const;
 
 interface ChromeTestApi {
+  action: { onClicked: { hasListeners(): boolean } };
   commands: {
     getAll(): Promise<Array<{ name: string; description: string; shortcut: string }>>;
-    onCommand: { dispatch(command: string): unknown };
+    onCommand: { dispatch(command: string): unknown; hasListeners(): boolean };
   };
   runtime: {
     getManifest(): {
@@ -124,6 +125,20 @@ async function launchExtension(baseUrl: string): Promise<ExtensionHarness> {
         timeout: 15_000,
       });
     }
+    // The service worker event can fire before the background script registers its listeners;
+    // an action click sent before then is dropped. Wait for the listeners before any trigger.
+    const extensionSw = sw;
+    await waitForValue(
+      async () => {
+        const ready = await extensionSw.evaluate(() => {
+          const api = (globalThis as unknown as { chrome: ChromeTestApi }).chrome;
+          return api.action.onClicked.hasListeners() && api.commands.onCommand.hasListeners();
+        });
+        return ready === true;
+      },
+      'extension background listeners',
+      10_000,
+    );
     return {
       context,
       extensionId: new URL(sw.url()).host,
@@ -225,11 +240,31 @@ export async function killServiceWorker(extension: ExtensionHarness): Promise<vo
   await new Promise((resolve) => setTimeout(resolve, 300));
 }
 
-export function waitForPreview(extension: ExtensionHarness, timeoutMs = 25_000): Promise<Page> {
-  return extension.context.waitForEvent('page', {
-    predicate: (page) => page.url().includes(PREVIEW_PAGE_PART),
-    timeout: timeoutMs,
-  });
+export interface PreviewWaitOptions {
+  /** Job IDs whose preview tabs already exist and must be ignored. */
+  excludeJobIds?: readonly string[];
+  timeoutMs?: number;
+}
+
+/** Poll open tabs for a new preview page; avoids missing page events emitted before the URL commits. */
+export function waitForPreview(
+  extension: ExtensionHarness,
+  options: PreviewWaitOptions = {},
+): Promise<Page> {
+  const excluded = new Set(options.excludeJobIds ?? []);
+  return waitForValue(
+    async () => {
+      const pages = previewPages(extension);
+      for (let index = pages.length - 1; index >= 0; index -= 1) {
+        const page = pages[index]!;
+        const jobId = jobIdFromPreviewUrl(page);
+        if (jobId !== null && !excluded.has(jobId)) return page;
+      }
+      return null;
+    },
+    'preview page to open',
+    options.timeoutMs ?? 25_000,
+  );
 }
 
 export async function waitForPreviewReady(preview: Page): Promise<void> {
@@ -238,7 +273,7 @@ export async function waitForPreviewReady(preview: Page): Promise<void> {
 }
 
 export function previewPages(extension: ExtensionHarness): Page[] {
-  return extension.context.pages().filter((page) => page.url().includes('/preview.html'));
+  return extension.context.pages().filter((page) => page.url().includes(PREVIEW_PAGE_PATH));
 }
 
 export function jobIdFromPreviewUrl(page: Page): string | null {
@@ -368,12 +403,12 @@ export function readSourceState(page: Page): Promise<SourceState> {
   }));
 }
 
-/** Scroll instantly to `scrollY`, then set inline smooth scrolling so cleanup restoration is observable. */
+/** Scroll to `scrollY` while scrolling is still instant, then enable inline smooth scrolling. */
 export async function setInitialSourceState(page: Page, scrollY: number): Promise<void> {
-  await page.evaluate((y) => {
-    window.scrollTo(0, y);
+  await page.evaluate((y) => window.scrollTo(0, y), scrollY);
+  await page.evaluate(() => {
     document.documentElement.style.scrollBehavior = 'smooth';
-  }, scrollY);
+  });
 }
 
 async function samplePreviewInBrowser(arg: { ys: number[]; x: number }): Promise<ImageSamples> {
