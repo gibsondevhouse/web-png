@@ -5,9 +5,9 @@
 - Milestone: M0 — Establish the reference
 - Domain: audit-and-reference
 - Lifecycle: discovery
-- Status: draft
+- Status: active
 - Owner: agent (approval authority: repository owner)
-- Source revision: N/A (git not yet initialized)
+- Source revision: `2be559b` (`main` baseline)
 - Target: `docs/test-matrix.md` and audit protocol docs
 - Branch or PR: `campaign/001-reference-parity-matrix`
 - Depends on: none
@@ -76,6 +76,6 @@ Once merged, `docs/test-matrix.md` will track every `CAP`, `VIEW`, `HIST`, `FILE
 
 ## Stages
 
-- [ ] [Stage 001: Audit protocol and pinned reference baseline](phase-001-0001/phase-001.md) (~400 lines)
+- [x] [Stage 001: Audit protocol and pinned reference baseline](phase-001-0001/phase-001.md) (~400 lines)
 - [ ] [Stage 002: Complete baseline test matrix (CAP, VIEW, HIST, FILE, OUT, PERM, EDIT, PDF, PLAN)](phase-001-0002/phase-002.md) (~500 lines)
 - [ ] [Stage 003: Unverified-behavior audit rows and M1-blocking resolution log](phase-001-0003/phase-003.md) (~300 lines)

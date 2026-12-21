@@ -18,7 +18,7 @@ Next free campaign ID: **005**
 
 | ID | Milestone | Plan | State | Depends on |
 | --- | --- | --- | --- | --- |
-| 001 | M0 | [Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) | draft | none |
+| 001 | M0 | [Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) | active | none |
 
 ## Extension & Capture
 

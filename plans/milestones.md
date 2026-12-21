@@ -34,7 +34,7 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
   - [ ] Initial `docs/test-matrix.md` covers all `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` IDs plus any newly observed behaviors.
   - [ ] Every M1-relevant open behavior is resolved before M1 sign-off, and every M2/M3/M4 open item is tracked with explicit evidence status (`observed`, `documented only`, `verified absent`, or `unknown`).
 - **Campaigns:**
-  - [001 — Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) (`draft`)
+  - [001 — Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) (`active`)
 
 ---
 
