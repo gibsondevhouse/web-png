@@ -133,8 +133,8 @@ describe('page measurement and reversible style snapshotting', () => {
       scrollY: 250,
       devicePixelRatio: 1,
     });
-    expect(host.style).toEqual({ value: 'auto', priority: '' });
-    expect(host.events).toEqual(['style:auto:']);
+    expect(host.style).toEqual({ value: 'auto', priority: 'important' });
+    expect(host.events).toEqual(['style:auto:important']);
     expect(driver.modified).toBe(true);
     expect(driver.cleanedUp).toBe(false);
     expect(driver.activeJobId).toBe(JOB);
@@ -226,6 +226,40 @@ describe('scroll-and-settle and observed offsets', () => {
     expect(observed).toEqual({ scrollX: 0, scrollY: 900 });
     expect(host.nowMs).toBe(300);
     queue = [];
+    driver.cleanup();
+  });
+
+  it('does not settle during a slow scroll start before the target is reached', async () => {
+    const { host, driver } = setup();
+    let queue = [249.8, 249.6, 240, 150, 20, 0, 0, 0];
+    host.onScrollTo = () => {
+      host.onSleep = () => {
+        host.measurements.scrollY = queue.shift() ?? host.measurements.scrollY;
+      };
+    };
+    driver.begin(JOB);
+    const observed = await driver.scrollAndSettle(0, 2000);
+    expect(observed).toEqual({ scrollX: 0, scrollY: 0 });
+    expect(host.nowMs).toBe(400);
+    queue = [];
+    driver.cleanup();
+  });
+
+  it('fails closed when the page never reaches the requested position', async () => {
+    const { host, driver } = setup();
+    host.onScrollTo = () => {
+      host.measurements.scrollY = 250;
+    };
+    driver.begin(JOB);
+    let caught: unknown;
+    try {
+      await driver.scrollAndSettle(500, 200);
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(CaptureJobError);
+    expect((caught as CaptureJobError).code).toBe('UNSTABLE_LAYOUT');
+    expect(host.nowMs).toBe(200);
     driver.cleanup();
   });
 

@@ -116,7 +116,8 @@ export class PageDriver {
     try {
       this.#styleSnapshot = { ...this.#host.getScrollBehavior() };
       this.#dirty = true;
-      this.#host.setScrollBehavior('auto', '');
+      // Inline !important also overrides page stylesheets that force smooth scrolling.
+      this.#host.setScrollBehavior('auto', 'important');
     } catch (error) {
       this.cleanup();
       throw error instanceof CaptureJobError
@@ -154,7 +155,13 @@ export class PageDriver {
         current.contentHeight === previous.contentHeight;
       stableSamples = stable ? stableSamples + 1 : 0;
       previous = current;
-      if (stableSamples >= STABLE_SAMPLES_REQUIRED) {
+      // A smooth scroll can show tiny or zero movement before it accelerates; only
+      // treat the scroll as settled once it also reached the (clamped) target.
+      const maxScrollY = Math.max(0, current.contentHeight - current.viewportHeight);
+      const expectedY = Math.min(targetY, maxScrollY);
+      const reachedTarget =
+        Math.abs(current.scrollX) <= 1 && Math.abs(current.scrollY - expectedY) <= 1;
+      if (stableSamples >= STABLE_SAMPLES_REQUIRED && reachedTarget) {
         this.#touch();
         return { scrollX: current.scrollX, scrollY: current.scrollY };
       }
