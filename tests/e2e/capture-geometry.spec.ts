@@ -1,17 +1,11 @@
 import fs from 'node:fs';
 import type { Page } from '@playwright/test';
 
-import {
-  LONG_VERTICAL,
-  ONE_VIEWPORT,
-  UNEVEN_FINAL_STRIDE,
-  expectedRowRgb,
-  sampleRows,
-  type FixtureCase,
-} from './fixtures/markers';
+import { LONG_VERTICAL, ONE_VIEWPORT, UNEVEN_FINAL_STRIDE, sampleRows } from './fixtures/markers';
 import {
   dispatchCommand,
   expect,
+  expectSampleRows,
   jobIdFromPreviewUrl,
   openFixture,
   previewPages,
@@ -24,18 +18,10 @@ import {
   setInitialSourceState,
   test,
   triggerToolbarAction,
+  waitForCapturingJob,
   waitForPreview,
   waitForPreviewReady,
-  type ImageSamples,
 } from './fixtures/extension-harness';
-
-function expectSampleRows(samples: ImageSamples, testCase: FixtureCase, rows: number[]): void {
-  expect(samples.rgba).toHaveLength(rows.length);
-  rows.forEach((row, index) => {
-    const [r, g, b] = expectedRowRgb(row, testCase.contentHeight);
-    expect(samples.rgba[index], `row ${row}`).toEqual([r, g, b, 255]);
-  });
-}
 
 test('one viewport fixture produces 800×600 PNG with top and bottom markers', async ({
   extension,
@@ -151,6 +137,10 @@ test('toolbar activation opens preview only after ready and Save PNG downloads a
   const openedPages: Page[] = [];
   extension.context.on('page', (page) => openedPages.push(page));
   await triggerToolbarAction(extension, source);
+  await waitForCapturingJob(extension, source, (state) => state.inlineScrollBehavior === 'auto');
+  expect((await readStore(extension.sw)).jobs.map((job) => job.state)).toEqual(['capturing']);
+  expect(previewPages(extension)).toEqual([]);
+  expect(extension.context.pages()).toHaveLength(pagesBefore);
   const preview = await waitForPreview(extension);
   await waitForPreviewReady(preview);
 

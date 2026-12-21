@@ -10,8 +10,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import type { JobManifest } from '../../../lib/capture/types';
 import { startFixtureServer } from './fixture-server';
-import { FIXTURE_SAMPLE_X, FIXTURE_VIEWPORT } from './markers';
+import { FIXTURE_SAMPLE_X, FIXTURE_VIEWPORT, expectedRowRgb, type FixtureCase } from './markers';
 
 const EXTENSION_PATH = path.resolve('.output/chrome-mv3');
 const PREVIEW_PAGE_PATH = '/preview.html';
@@ -36,21 +37,8 @@ interface ChromeTestApi {
   tabs: { captureVisibleTab(windowId?: number, options?: { format?: string }): Promise<string> };
 }
 
-export type StoredJobState =
-  'preparing' | 'capturing' | 'composing' | 'ready' | 'failed' | 'canceled';
-
-export interface StoredJob {
-  jobId: string;
-  state: StoredJobState;
-  failure?: { code: string; message: string; recovery: string };
-  pixelDimensions: { width: number; height: number } | null;
-  parts: Array<{ blobKey: string; byteSize: number }>;
-  source: { url: string };
-  createdAt: number;
-  updatedAt: number;
-  heartbeatAt: number;
-  expiresAt: number;
-}
+/** A stored job manifest as read from IndexedDB; uses the runtime contract type directly. */
+export type StoredJob = JobManifest;
 
 export interface StoredBlob {
   blobKey: string;
@@ -234,10 +222,16 @@ export async function killServiceWorker(extension: ExtensionHarness): Promise<vo
     );
     if (swTarget === undefined) throw new Error('No extension service worker target found');
     await session.send('Target.closeTarget', { targetId: swTarget.targetId });
+    const deadline = Date.now() + 5_000;
+    for (;;) {
+      const { targetInfos: remaining } = await session.send('Target.getTargets');
+      if (!remaining.some((target) => target.targetId === swTarget.targetId)) break;
+      if (Date.now() >= deadline) throw new Error('Service worker target did not close');
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
   } finally {
     await session.detach();
   }
-  await new Promise((resolve) => setTimeout(resolve, 300));
 }
 
 export interface PreviewWaitOptions {
@@ -490,6 +484,19 @@ export function samplePreviewImage(
   x = FIXTURE_SAMPLE_X,
 ): Promise<ImageSamples> {
   return evaluateWith(preview, samplePreviewInBrowser, { ys, x });
+}
+
+/** Assert that sampled rows match the fixture's expected row colors. */
+export function expectSampleRows(
+  samples: ImageSamples,
+  testCase: FixtureCase,
+  rows: number[],
+): void {
+  expect(samples.rgba).toHaveLength(rows.length);
+  rows.forEach((row, index) => {
+    const [r, g, b] = expectedRowRgb(row, testCase.contentHeight);
+    expect(samples.rgba[index], `row ${row}`).toEqual([r, g, b, 255]);
+  });
 }
 
 async function samplePngInBrowser(arg: {

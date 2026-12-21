@@ -4,7 +4,7 @@ import { isJobId, type JobId } from './types';
 export const SETTLE_POLL_MS = 50;
 export const STABLE_SAMPLES_REQUIRED = 2;
 /** Upper bound for the post-settle paint wait so hidden tabs (no animation frames) return to identity checks. */
-export const PAINT_FALLBACK_MS = 100;
+export const PAINT_FALLBACK_MS = 250;
 /** Longer than the maximum SCROLL_AND_SETTLE timeout, so an active settle never trips it. */
 export const DEFAULT_DRIVER_FAILSAFE_MS = 60_000;
 

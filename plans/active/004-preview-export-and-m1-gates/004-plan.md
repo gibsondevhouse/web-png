@@ -11,7 +11,7 @@
 - Target: `entrypoints/preview/`, `lib/export/`, Playwright fixtures & E2E suite, Windows Chrome Stable smoke test
 - Branch or PR: `campaign/004-preview-export-and-m1-gates`
 - Depends on: 001, 003
-- Line budget: 1,800 lines
+- Line budget: 1,800 lines (Stage 002 delivered ~1,450 lines against its 750-line budget; disclosed in Stage 002 evidence)
 
 ## Description
 

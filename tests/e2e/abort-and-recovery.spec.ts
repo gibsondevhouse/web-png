@@ -4,12 +4,11 @@ import {
   LONG_VERTICAL,
   OTHER_FIXTURE_PATH,
   UNEVEN_FINAL_STRIDE,
-  expectedRowRgb,
   sampleRows,
-  type FixtureCase,
 } from './fixtures/markers';
 import {
   expect,
+  expectSampleRows,
   isTerminal,
   jobIdFromPreviewUrl,
   killServiceWorker,
@@ -26,7 +25,6 @@ import {
   waitForJob,
   waitForPreview,
   waitForPreviewReady,
-  type ImageSamples,
   type StoredJob,
 } from './fixtures/extension-harness';
 
@@ -78,22 +76,13 @@ function seededManifest(jobId: string, fields: SeededManifestFields): JobManifes
   };
 }
 
-function expectSampleRows(samples: ImageSamples, testCase: FixtureCase, rows: number[]): void {
-  expect(samples.rgba).toHaveLength(rows.length);
-  rows.forEach((row, index) => {
-    const [r, g, b] = expectedRowRgb(row, testCase.contentHeight);
-    expect(samples.rgba[index], `row ${row}`).toEqual([r, g, b, 255]);
-  });
-}
-
 function expectFailedJob(job: StoredJob | undefined, ...codes: [ErrorCode, ...ErrorCode[]]): void {
   expect(job?.state).toBe('failed');
-  const code = job?.failure?.code as ErrorCode | undefined;
-  expect(code).toBeDefined();
-  expect(codes).toContain(code);
-  if (code !== undefined && codes.includes(code)) {
-    expect(job?.failure).toEqual(toJobFailure(code));
-  }
+  const failure = job?.failure;
+  expect(failure).toBeDefined();
+  if (failure === undefined) return;
+  expect(codes).toContain(failure.code);
+  expect(failure).toEqual(toJobFailure(failure.code));
   expect(job?.parts).toEqual([]);
 }
 
