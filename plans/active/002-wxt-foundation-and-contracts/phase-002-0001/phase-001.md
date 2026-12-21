@@ -62,5 +62,5 @@ Initialize the strict TypeScript + WXT (vanilla template) MV3 workspace with com
 Parts register: [002-0001-parts.md](002-0001-parts.md)
 
 - [x] 001: Initialize WXT vanilla MV3 workspace, strict TypeScript, ESLint, Prettier, and Vitest (~220 lines)
-- [ ] 002: Add manifest permission verifier script and GitHub Actions CI workflow (~180 lines)
+- [x] 002: Add manifest permission verifier script and GitHub Actions CI workflow (~180 lines)
 - [ ] 003: Create initial docs/architecture.md and CHANGELOG.md documenting M1 boundaries and permissions (~150 lines)
