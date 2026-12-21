@@ -60,8 +60,8 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
   - [ ] Capture exception, quota failure, stale job, and worker restart produce no false success, no permanently modified page, and no deadlocked job.
   - [ ] Windows Chrome Stable packaged smoke test passes after M1 packaging.
 - **Campaigns:**
-  - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) (`draft`)
-  - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) (`draft`, depends on `002`)
+  - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) (`pr-ready`, on `campaign/002-wxt-foundation-and-contracts`)
+  - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) (`pr-ready`, depends on `002`; on `campaign/003-vertical-capture-pipeline`, stacked on `002`)
   - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) (`draft`, depends on `001, 003`)
 
 ---
