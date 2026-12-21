@@ -1,7 +1,7 @@
 # Stage 002: Typed job state machine, message schema, manifest, and error contracts
 
 - Campaign: [002](../002-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: Stage 001
 - Line budget: 550 lines
 
@@ -43,7 +43,7 @@ Define and unit-test the shared typed contracts under `lib/capture/`: job states
 
 ## Evidence
 
-- _Pending execution._
+- Parts 001–003 (2026-12-21): Added `lib/capture/types.ts` (schema-versioned job manifest, source binding, extent, part descriptor, ordered-part and state validation), `lib/capture/errors.ts` (all 10 error codes with one recovery suggestion each and `CaptureJobError`), `lib/capture/state-machine.ts` (six-state transition guards and `JobStateMachine`), `lib/capture/messages.ts` (typed validators for all 8 message types, timeout fields on request messages, `CaptureMessageGuard` rejecting stale/unknown jobs, duplicate tiles, and out-of-sequence tiles while keeping CLEANUP idempotent), and `lib/capture/__tests__/contracts.test.ts` (16 tests). `npx tsc --noEmit`, ESLint, Prettier check, and `npx vitest run lib/capture/__tests__/contracts.test.ts` pass. Actual size is about 1,260 lines against the 550-line stage estimate because runtime validators and exhaustive tests are included.
 
 ## Risks and rollback
 
@@ -54,6 +54,6 @@ Define and unit-test the shared typed contracts under `lib/capture/`: job states
 
 Parts register: [002-0002-parts.md](002-0002-parts.md)
 
-- [ ] 001: Define job manifest, part descriptor, and user-facing error code contracts (~180 lines)
-- [ ] 002: Implement job state machine and typed message validators (~200 lines)
-- [ ] 003: Add Vitest unit tests covering state transitions, message guards, and error contracts (~170 lines)
+- [x] 001: Define job manifest, part descriptor, and user-facing error code contracts (~180 lines)
+- [x] 002: Implement job state machine and typed message validators (~200 lines)
+- [x] 003: Add Vitest unit tests covering state transitions, message guards, and error contracts (~170 lines)
