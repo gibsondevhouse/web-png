@@ -59,10 +59,10 @@ Once merged, all M1 exit criteria and capture invariants are verified with recor
 
 ## Acceptance criteria
 
-- [ ] One viewport, long vertical page, and uneven final stride fixtures pass PNG signature, decoded dimensions, top, seam, and last-stripe marker checks.
-- [ ] Toolbar activation, `Alt+Shift+P` command, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt.
-- [ ] Mid-capture tab switch, navigation, and tab close tests pass with no wrong-tab image persisted/exported and source cleaned up where reachable.
-- [ ] Capture exception, quota failure, stale job, and worker restart tests pass with no false success, no permanently modified page, and no deadlocked job.
+- [x] One viewport, long vertical page, and uneven final stride fixtures pass PNG signature, decoded dimensions, top, seam, and last-stripe marker checks.
+- [x] Toolbar activation, `Alt+Shift+P` command, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt.
+- [x] Mid-capture tab switch, navigation, and tab close tests pass with no wrong-tab image persisted/exported and source cleaned up where reachable.
+- [x] Capture exception, quota failure, stale job, and worker restart tests pass with no false success, no permanently modified page, and no deadlocked job.
 - [ ] Windows Chrome Stable packaged smoke test passes on the M1 release build and evidence is recorded.
 
 ## Risks
@@ -82,6 +82,6 @@ Once merged, all M1 exit criteria and capture invariants are verified with recor
 
 ## Stages
 
-- [ ] [Stage 001: Opaque-ID preview tab, accessible status/error UI, and blob Save PNG](phase-004-0001/phase-001.md) (~650 lines)
-- [ ] [Stage 002: Deterministic Playwright fixtures and automated M1 E2E gate suite](phase-004-0002/phase-002.md) (~750 lines)
+- [x] [Stage 001: Opaque-ID preview tab, accessible status/error UI, and blob Save PNG](phase-004-0001/phase-001.md) (~650 lines)
+- [x] [Stage 002: Deterministic Playwright fixtures and automated M1 E2E gate suite](phase-004-0002/phase-002.md) (~750 lines)
 - [ ] [Stage 003: Windows Chrome Stable packaged smoke test and M1 sign-off evidence](phase-004-0003/phase-003.md) (~400 lines)

@@ -54,15 +54,15 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
 - **Explicitly deferred (belongs to M2+):**
   - Horizontal (X/Y) capture, nested scrollers (`CAP-03`), iframe/frameset capture (`CAP-04`), fixed-element suppression (`CAP-05`), multipart splitting (`CAP-06`), JPEG/PDF export (`OUT-*`), Files/history UI (`FILE-*`), Options & optional `downloads` permission (`PERM-01..02`), Premium editor & Enterprise (`M3`), and Edge/Firefox/locales (`M4`).
 - **Exit criteria:**
-  - [ ] One viewport, long vertical page, and uneven final stride fixtures produce valid PNG signatures and decoded dimensions; top, seams, and last stripe match fixture markers.
-  - [ ] Toolbar activation, `Alt+Shift+P` command, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt.
-  - [ ] Mid-capture tab switch, navigation, and tab close prevent any wrong-tab image from persisting or exporting, and clean up the source document if still reachable.
-  - [ ] Capture exception, quota failure, stale job, and worker restart produce no false success, no permanently modified page, and no deadlocked job.
+  - [x] One viewport, long vertical page, and uneven final stride fixtures produce valid PNG signatures and decoded dimensions; top, seams, and last stripe match fixture markers.
+  - [x] Toolbar activation, `Alt+Shift+P` command, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt.
+  - [x] Mid-capture tab switch, navigation, and tab close prevent any wrong-tab image from persisting or exporting, and clean up the source document if still reachable.
+  - [x] Capture exception, quota failure, stale job, and worker restart produce no false success, no permanently modified page, and no deadlocked job.
   - [ ] Windows Chrome Stable packaged smoke test passes after M1 packaging.
 - **Campaigns:**
   - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) (`pr-ready`, on `campaign/002-wxt-foundation-and-contracts`)
   - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) (`pr-ready`, depends on `002`; on `campaign/003-vertical-capture-pipeline`, stacked on `002`)
-  - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) (`draft`, depends on `001, 003`)
+  - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) (`active`, depends on `001, 003`; Stages 001–002 `push-ready` on `campaign/004-preview-export-and-m1-gates`, stacked on `003`; Stage 003 next)
 
 ---
 

@@ -13,13 +13,13 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | A | [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | Stage 003 | Stage 003 `push-ready` (Parts 001–003 `pr-ready`); all stages done | `campaign/002-wxt-foundation-and-contracts` | `lib/capture/`, `lib/imaging/`, `docs/architecture.md`, `CHANGELOG.md` | Review and merge Campaign 002 |
 | B | [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) | Stage 003 | Stage 003 `push-ready` (Parts 001–003 `pr-ready`); all stages done | `campaign/003-vertical-capture-pipeline` | `lib/storage/`, `lib/capture/`, `lib/imaging/compositor.ts`, `entrypoints/`, `docs/architecture.md`, `CHANGELOG.md` | Review and merge Campaign 003 (stacked on `002`); then start Campaign 004 against `001` and `003` |
-| C | [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) | Stage 001 | Stage 001 `push-ready` (Parts 001–003 `pr-ready`); Stage 002 next | `campaign/004-preview-export-and-m1-gates` | `entrypoints/preview/`, `lib/export/` | Stage 002: deterministic Playwright fixtures and M1 E2E gate suite |
+| C | [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) | Stage 002 | Stage 002 `push-ready` (Parts 001–003 `pr-ready`); Stage 001 `push-ready`; Stage 003 next | `campaign/004-preview-export-and-m1-gates` | `entrypoints/preview/`, `lib/export/`, `tests/e2e/`, `.github/workflows/ci.yml` | Stage 003: Windows Chrome Stable packaged smoke test and M1 sign-off evidence |
 
 ## Active campaigns
 
 - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) — `M1`, all stages `push-ready`; Campaign 002 is `pr-ready` on `campaign/002-wxt-foundation-and-contracts`.
 - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) — `M1`, all stages `push-ready`; Campaign 003 is `pr-ready` on `campaign/003-vertical-capture-pipeline` (stacked on `002`).
-- [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) — `M1`, Stage 001 `push-ready` on `campaign/004-preview-export-and-m1-gates` (stacked on `003`).
+- [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) — `M1`, Stages 001–002 `push-ready` on `campaign/004-preview-export-and-m1-gates` (stacked on `003`); Stage 003 next.
 
 ## Ready to start
 
