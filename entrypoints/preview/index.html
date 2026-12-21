@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web PNG — Capture Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="toolbar-brand">
+        <h1>Web PNG</h1>
+        <p id="meta" class="meta" aria-live="polite"></p>
+      </div>
+      <div class="toolbar-actions">
+        <button id="save-png" type="button" class="btn-primary" disabled>Save PNG</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section id="status-panel" class="status-panel" role="status" aria-live="polite">
+        <h2 id="status-title" class="status-title">Loading capture…</h2>
+        <p id="status-message" class="status-message"></p>
+        <p id="status-recovery" class="status-recovery"></p>
+      </section>
+
+      <figure id="preview-frame" class="preview-frame" hidden></figure>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
