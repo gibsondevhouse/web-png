@@ -19,7 +19,7 @@
 
 ## Ready to start
 
-_None yet — `001` and `002` are in progress on their campaign branches; `003` and `004` wait on dependencies._
+_None yet — `002` is scaffolded on `campaign/002-wxt-foundation-and-contracts`; `003` waits on `002`; `004` waits on `001` and `003`._
 
 ## Draft / Upcoming
 

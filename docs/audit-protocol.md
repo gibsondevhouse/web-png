@@ -31,17 +31,17 @@ This protocol defines how Web PNG records observable GoFullPage behavior for the
 
 Record all fields for each audit session before adding observations:
 
-| Field | Requirement |
-| --- | --- |
-| Audit date | ISO date (`YYYY-MM-DD`). |
-| OS | Name, version, and build. |
-| Browser | Product and exact version (Chrome Stable, Chrome for Testing, Edge, or Firefox). |
-| Locale | Browser UI language and page locale. |
-| Entitlement state | Basic (signed out), Basic (signed in), trial, Premium, or Enterprise. |
-| Reference version | Extension version and package identity check. |
-| Install method | Store install, CRX package loaded in an isolated profile, or unpacked copy. |
-| Profile state | Fresh profile or reused profile; signed-in account state. |
-| Fixture | Synthetic page description and key dimensions. |
+| Field             | Requirement                                                                      |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Audit date        | ISO date (`YYYY-MM-DD`).                                                         |
+| OS                | Name, version, and build.                                                        |
+| Browser           | Product and exact version (Chrome Stable, Chrome for Testing, Edge, or Firefox). |
+| Locale            | Browser UI language and page locale.                                             |
+| Entitlement state | Basic (signed out), Basic (signed in), trial, Premium, or Enterprise.            |
+| Reference version | Extension version and package identity check.                                    |
+| Install method    | Store install, CRX package loaded in an isolated profile, or unpacked copy.      |
+| Profile state     | Fresh profile or reused profile; signed-in account state.                        |
+| Fixture           | Synthetic page description and key dimensions.                                   |
 
 Current pinned session (2026-12-21):
 
