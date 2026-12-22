@@ -31,7 +31,7 @@ Next free campaign ID: **005**
 
 | ID | Milestone | Plan | State | Depends on |
 | --- | --- | --- | --- | --- |
-| 004 | M1 | [Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) | active | 001, 003 |
+| 004 | M1 | [Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) | pr-ready | 001, 003 |
 
 ## Services & Entitlements
 

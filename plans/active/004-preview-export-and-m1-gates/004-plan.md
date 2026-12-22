@@ -5,13 +5,14 @@
 - Milestone: M1 — Prove capture
 - Domain: ui-export-and-editor
 - Lifecycle: validation
-- Status: active
+- Status: pr-ready
+- Release sign-off: pending repository owner approval and Campaign `001` M1-blocking audit closure (Stage 003 evidence recorded)
 - Owner: agent (approval authority: repository owner)
 - Source revision: `e632eb0` (`campaign/003-vertical-capture-pipeline`)
 - Target: `entrypoints/preview/`, `lib/export/`, Playwright fixtures & E2E suite, Windows Chrome Stable smoke test
 - Branch or PR: `campaign/004-preview-export-and-m1-gates`
 - Depends on: 001, 003
-- Line budget: 1,800 lines (Stage 002 delivered ~1,450 lines against its 750-line budget; disclosed in Stage 002 evidence)
+- Line budget: 1,800 lines (Stage 002 delivered ~1,450 lines against its 750-line budget; Stage 003 delivered ~1,040 lines against its 400-line budget; disclosed in stage evidence)
 
 ## Description
 
@@ -63,7 +64,7 @@ Once merged, all M1 exit criteria and capture invariants are verified with recor
 - [x] Toolbar activation, `Alt+Shift+P` command, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt.
 - [x] Mid-capture tab switch, navigation, and tab close tests pass with no wrong-tab image persisted/exported and source cleaned up where reachable.
 - [x] Capture exception, quota failure, stale job, and worker restart tests pass with no false success, no permanently modified page, and no deadlocked job.
-- [ ] Windows Chrome Stable packaged smoke test passes on the M1 release build and evidence is recorded.
+- [x] Windows Chrome Stable packaged smoke test passes on the M1 release build and evidence is recorded.
 
 ## Risks
 
@@ -76,12 +77,12 @@ Once merged, all M1 exit criteria and capture invariants are verified with recor
 
 ## Definition of done
 
-- [ ] Every acceptance criterion has evidence.
-- [ ] No placeholder or stub is presented as complete behavior.
-- [ ] No secrets or sensitive evidence are committed.
+- [x] Every acceptance criterion has evidence.
+- [x] No placeholder or stub is presented as complete behavior.
+- [x] No secrets or sensitive evidence are committed.
 
 ## Stages
 
 - [x] [Stage 001: Opaque-ID preview tab, accessible status/error UI, and blob Save PNG](phase-004-0001/phase-001.md) (~650 lines)
 - [x] [Stage 002: Deterministic Playwright fixtures and automated M1 E2E gate suite](phase-004-0002/phase-002.md) (~750 lines)
-- [ ] [Stage 003: Windows Chrome Stable packaged smoke test and M1 sign-off evidence](phase-004-0003/phase-003.md) (~400 lines)
+- [x] [Stage 003: Windows Chrome Stable packaged smoke test and M1 sign-off evidence](phase-004-0003/phase-003.md) (~400 lines)

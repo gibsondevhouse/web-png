@@ -1,9 +1,9 @@
 # Stage 003: Windows Chrome Stable packaged smoke test and M1 sign-off evidence
 
 - Campaign: [004](../004-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: Stage 002
-- Line budget: 400 lines
+- Line budget: 400 lines (delivered ~1,040 added lines; over budget — see Evidence)
 
 ## Description
 
@@ -40,7 +40,11 @@ Add the Windows Chrome Stable packaged-ZIP smoke test script and runbook, execut
 
 ## Evidence
 
-- _Pending execution._
+- Part 001 (2026-12-21): Added `scripts/smoke-windows-chrome.ps1`, `scripts/smoke-windows-chrome.mjs`, and `docs/m1-smoke-checklist.md`. The PowerShell wrapper extracts the release ZIP to a clean temp directory, verifies the packaged manifest with `scripts/check-manifest-permissions.mjs`, and runs the Node smoke runner against the extracted files in headless Windows Chrome Stable with a clean temp profile. Because branded Chrome 137+ ignores `--load-extension`, the runner loads the extracted folder with the DevTools Protocol `Extensions.loadUnpacked` command under `--enable-unsafe-extension-debugging`. Nine checks cover manifest/permissions, one viewport (800×600), long vertical with scroll/behavior restore (800×3000), uneven final stride and `Save PNG` download (800×1800), missing-job preview fail-closed, 16,385 px `PAGE_TOO_LARGE` rejection and cleanup, 16,384 px maximum-height acceptance, mid-capture tab switch (`TAB_CHANGED`), and mid-capture navigation (`PAGE_CHANGED`).
+- Part 002 (2026-12-21): Created `docs/test-matrix.md` with M1 acceptance-gate rows, verification environment, evidence-status legend, M1 exit-criteria status, open sign-off blockers, and baseline rows pending Campaign `001`. Updated `CHANGELOG.md` with the packaged smoke deliverables and the M1 verification record.
+- Verification (2026-12-21, UTC `2026-12-22T00:03Z`): `npm run build` and `npm run zip` produced `.output/web-png-0.1.0-chrome.zip` (20,834 bytes, SHA-256 `6b5129711cd15774daa2f85782865df71d31ff386bcd2ffa803fa36bafda833d`). `npm run lint`, `npm run format:check`, `node scripts/check-manifest-permissions.mjs`, and `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-windows-chrome.ps1` pass on Windows 11 Home `10.0.26300` with Chrome Stable `159.0.8154.112` and Node `v24.22.3`. The smoke script printed 9/9 `PASS` and `SMOKE PASS: packaged M1 ZIP verified on Windows Chrome Stable.` (exit 0); the 800×16,384 max-height check took 20.9 s. Chrome 159 still reports `Alt+Shift+P` unassigned on Windows (owner decision pending).
+- Sign-off status: Campaign `004` implementation evidence is complete and the campaign is `pr-ready`. Milestone `M1` sign-off is **not requested yet** because Campaign `001` (M0 reference audit) is still `draft`, so the M1-blocking audit items required by the Part 002 review stop remain unresolved; repository owner approval is also pending. `M1` stays `active`.
+- Line budget disclosure: this stage exceeds its 400-line budget. Delivered ~1,040 added lines: `scripts/smoke-windows-chrome.mjs` 751, `scripts/smoke-windows-chrome.ps1` 126, `docs/m1-smoke-checklist.md` 77, `docs/test-matrix.md` 86, `CHANGELOG.md` +2.
 
 ## Risks and rollback
 
@@ -51,5 +55,5 @@ Add the Windows Chrome Stable packaged-ZIP smoke test script and runbook, execut
 
 Parts register: [004-0003-parts.md](004-0003-parts.md)
 
-- [ ] 001: Add Windows Chrome Stable packaged-ZIP smoke test runbook and verification script (~210 lines)
-- [ ] 002: Record M1 gate evidence in docs/test-matrix.md and CHANGELOG.md for M1 sign-off (~190 lines)
+- [x] 001: Add Windows Chrome Stable packaged-ZIP smoke test runbook and verification script (~210 lines)
+- [x] 002: Record M1 gate evidence in docs/test-matrix.md and CHANGELOG.md for M1 sign-off (~190 lines)
