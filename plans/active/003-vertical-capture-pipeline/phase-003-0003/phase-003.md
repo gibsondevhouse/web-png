@@ -1,7 +1,7 @@
 # Stage 003: Background coordinator, rate-limit throttle, compositor, and abort/restart recovery
 
 - Campaign: [003](../003-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: Stage 002
 - Line budget: 850 lines
 
@@ -48,7 +48,7 @@ Implement the PNG compositor (`lib/imaging/compositor.ts`, using worker `Offscre
 
 ## Evidence
 
-- _Pending execution._
+- Parts 001–003 (2026-12-21): Added `lib/imaging/compositor.ts` (worker-first `OffscreenCanvas` surface, budget check before surface allocation, incremental cropping with Campaign 002 geometry, bitmap `close()` in `finally`, full-coverage verification, PNG signature check, `ENCODE_FAILED` mapping), `lib/capture/rate-limit.ts` (550 ms spacing, at least 500 ms), `lib/capture/coordinator.ts` (single-job lock, startup reconciliation, source and document identity checks before/after each slice, bounded rate-limit retry, cancellation, cleanup before encode, atomic ready commit, preview launch only after commit), `lib/capture/browser-adapter.ts`, wired `entrypoints/background.ts` (toolbar action, `capture-page` command, startup sweep), and `lib/capture/__tests__/coordinator.test.ts` (19 tests including direct compositor guards). Full suite: 80 tests pass; `tsc --noEmit`, ESLint, Prettier check, WXT build/zip, and manifest permission check pass. Real Chromium `159.0.8154.6` tall-page spike with the built `capture.js` (temporary harness with host permissions, not committed): 800×600 viewport and 3000 px fixture produced a valid 800×3000 PNG with exact top, seam, and bottom marker pixels; source scroll restored to 420 px and inline `scroll-behavior: smooth` restored; one ready manifest and 47,421-byte PNG blob stored. Worker-first `OffscreenCanvas` accepted; no `offscreen` or `storage` permission added. Preview navigation is invoked only after the ready commit; `preview.html` itself belongs to Campaign 004. Actual Campaign 003 size is 1,706 production and 1,446 test lines in `lib/` and `entrypoints/`, above the campaign and stage estimates. Review-pass fixes: compositor construction errors map to `ENCODE_FAILED`; a fresh `capture.js` injection reclaims a stale page driver after a worker restart; the capture throttle waits before scroll-and-settle and extends spacing from the actual capture call; `failJob`, `cancelJob`, and `reconcileInterruptedJob` each use one read-write transaction; adapter failures before job creation return `UNSUPPORTED_PAGE`.
 
 ## Risks and rollback
 
@@ -59,6 +59,6 @@ Implement the PNG compositor (`lib/imaging/compositor.ts`, using worker `Offscre
 
 Parts register: [003-0003-parts.md](003-0003-parts.md)
 
-- [ ] 001: Implement Canvas 2D / OffscreenCanvas compositor (createImageBitmap, overlap crop, bitmap close, PAGE_TOO_LARGE guard, PNG encode) (~280 lines)
-- [ ] 002: Implement background single-job coordinator, 2-calls/sec rate-limit throttler, pre/post-slice tab/document checks, and restart reconciliation (~340 lines)
-- [ ] 003: Add Vitest coordinator/compositor tests and update docs/architecture.md and CHANGELOG.md (~230 lines)
+- [x] 001: Implement Canvas 2D / OffscreenCanvas compositor (createImageBitmap, overlap crop, bitmap close, PAGE_TOO_LARGE guard, PNG encode) (~280 lines)
+- [x] 002: Implement background single-job coordinator, 2-calls/sec rate-limit throttler, pre/post-slice tab/document checks, and restart reconciliation (~340 lines)
+- [x] 003: Add Vitest coordinator/compositor tests and update docs/architecture.md and CHANGELOG.md (~230 lines)

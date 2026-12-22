@@ -1,7 +1,7 @@
 # Stage 001: IndexedDB job manifest and binary blob store with expiry and orphan cleanup
 
 - Campaign: [003](../003-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: none
 - Line budget: 650 lines
 
@@ -43,7 +43,7 @@ Implement extension-local IndexedDB persistence for capture job manifests and bi
 
 ## Evidence
 
-- _Pending execution._
+- Parts 001–003 (2026-12-21): Added `lib/storage/db.ts` (database `web-png-captures` v1 with `manifests` keyed by `jobId` and `blobs` keyed by `blobKey` plus a `jobId` index), `lib/storage/jobs.ts` (manifest CRUD, atomic ready commit, quota-to-`STORAGE_FULL` mapping, terminal failure/cancel, reconciliation, ready-only reads, delete), `lib/storage/cleanup.ts` (24 h ready expiry, 10 min orphan sweep, startup reconciliation), and `lib/storage/__tests__/storage.test.ts` (7 tests). `npx tsc --noEmit`, ESLint, Prettier check, and `npx vitest run lib/storage/__tests__/storage.test.ts` pass. Added test-only devDependency `fake-indexeddb` (MIT).
 
 ## Risks and rollback
 
@@ -54,6 +54,6 @@ Implement extension-local IndexedDB persistence for capture job manifests and bi
 
 Parts register: [003-0001-parts.md](003-0001-parts.md)
 
-- [ ] 001: Implement IndexedDB schema, manifest CRUD, and binary blob persistence (~240 lines)
-- [ ] 002: Add atomic ready-state commit, temporary expiry, quota error mapping (STORAGE_FULL), and orphan cleanup (~210 lines)
-- [ ] 003: Add Vitest unit/integration tests for storage persistence, quota failures, and stale job eviction (~200 lines)
+- [x] 001: Implement IndexedDB schema, manifest CRUD, and binary blob persistence (~240 lines)
+- [x] 002: Add atomic ready-state commit, temporary expiry, quota error mapping (STORAGE_FULL), and orphan cleanup (~210 lines)
+- [x] 003: Add Vitest unit/integration tests for storage persistence, quota failures, and stale job eviction (~200 lines)

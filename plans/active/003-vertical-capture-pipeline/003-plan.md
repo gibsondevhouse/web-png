@@ -5,9 +5,9 @@
 - Milestone: M1 — Prove capture
 - Domain: extension-and-capture
 - Lifecycle: implementation
-- Status: draft
+- Status: pr-ready
 - Owner: agent (approval authority: repository owner)
-- Source revision: N/A (git not yet initialized)
+- Source revision: `a21f8cd` (Campaign 002 `pr-ready` head; branch stacked on `campaign/002-wxt-foundation-and-contracts`)
 - Target: `entrypoints/background.ts`, `entrypoints/capture.ts`, optional `entrypoints/offscreen.html`, `lib/imaging/`, `lib/storage/`
 - Branch or PR: `campaign/003-vertical-capture-pipeline`
 - Depends on: 002
@@ -51,11 +51,11 @@ Once merged, triggering Web PNG via toolbar click or `Alt+Shift+P` (`CAP-01`) ca
 
 ## Acceptance criteria
 
-- [ ] Unit/integration tests cover IndexedDB manifest + blob persistence, quota failure (`STORAGE_FULL`), and stale/orphan job cleanup.
-- [ ] Compositor encodes valid PNGs from multi-slice bitmaps, closes bitmaps after draw, and rejects over-budget dimensions with `PAGE_TOO_LARGE`.
-- [ ] Background coordinator enforces single-job lock, ≤ 2 calls/sec capture throttling, pre/post-slice tab/document identity checks, and atomic `ready` commit before preview launch.
-- [ ] Page driver restores original scroll position and modified styles on both normal completion and abort/disconnect.
-- [ ] `docs/architecture.md` and `CHANGELOG.md` are updated with compositor choice and any permission changes.
+- [x] Unit/integration tests cover IndexedDB manifest + blob persistence, quota failure (`STORAGE_FULL`), and stale/orphan job cleanup.
+- [x] Compositor encodes valid PNGs from multi-slice bitmaps, closes bitmaps after draw, and rejects over-budget dimensions with `PAGE_TOO_LARGE`.
+- [x] Background coordinator enforces single-job lock, ≤ 2 calls/sec capture throttling, pre/post-slice tab/document identity checks, and atomic `ready` commit before preview launch.
+- [x] Page driver restores original scroll position and modified styles on both normal completion and abort/disconnect.
+- [x] `docs/architecture.md` and `CHANGELOG.md` are updated with compositor choice and any permission changes.
 
 ## Risks
 
@@ -68,12 +68,12 @@ Once merged, triggering Web PNG via toolbar click or `Alt+Shift+P` (`CAP-01`) ca
 
 ## Definition of done
 
-- [ ] Every acceptance criterion has evidence.
-- [ ] No placeholder or stub is presented as complete behavior.
-- [ ] No secrets or sensitive evidence are committed.
+- [x] Every acceptance criterion has evidence.
+- [x] No placeholder or stub is presented as complete behavior.
+- [x] No secrets or sensitive evidence are committed.
 
 ## Stages
 
-- [ ] [Stage 001: IndexedDB job manifest and binary blob store with expiry and orphan cleanup](phase-003-0001/phase-001.md) (~650 lines)
-- [ ] [Stage 002: Unlisted page driver (measure, scroll-and-settle, actual offsets, idempotent restore)](phase-003-0002/phase-002.md) (~700 lines)
-- [ ] [Stage 003: Background coordinator, rate-limit throttle, compositor, and abort/restart recovery](phase-003-0003/phase-003.md) (~850 lines)
+- [x] [Stage 001: IndexedDB job manifest and binary blob store with expiry and orphan cleanup](phase-003-0001/phase-001.md) (~650 lines)
+- [x] [Stage 002: Unlisted page driver (measure, scroll-and-settle, actual offsets, idempotent restore)](phase-003-0002/phase-002.md) (~700 lines)
+- [x] [Stage 003: Background coordinator, rate-limit throttle, compositor, and abort/restart recovery](phase-003-0003/phase-003.md) (~850 lines)

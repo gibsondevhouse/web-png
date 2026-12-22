@@ -64,6 +64,9 @@ export interface VerticalStitchPlan {
   scale: PixelScale;
   pixelWidth: number;
   pixelHeight: number;
+  /** Actual captured slice bitmap size used for scale and budget checks. */
+  sliceWidthPx: number;
+  sliceHeightPx: number;
   viewportHeightCss: number;
   totalHeightCss: number;
   strideCss: number;
@@ -158,6 +161,8 @@ export function planVerticalStitch(metrics: StitchMetrics): VerticalStitchPlan {
     scale,
     pixelWidth,
     pixelHeight,
+    sliceWidthPx: metrics.bitmapWidthPx,
+    sliceHeightPx: metrics.bitmapHeightPx,
     viewportHeightCss: metrics.viewportHeightCss,
     totalHeightCss: stopPlan.totalHeightCss,
     strideCss: stopPlan.strideCss,

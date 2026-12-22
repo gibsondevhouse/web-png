@@ -1,7 +1,7 @@
 # Stage 002: Unlisted page driver (measure, scroll-and-settle, actual offsets, idempotent restore)
 
 - Campaign: [003](../003-plan.md)
-- Status: draft
+- Status: push-ready
 - Depends on: Stage 001
 - Line budget: 700 lines
 
@@ -42,7 +42,7 @@ Implement the programmatically injected WXT unlisted page driver (`entrypoints/c
 
 ## Evidence
 
-- _Pending execution._
+- Parts 001–003 (2026-12-21): Added `lib/capture/page-driver.ts` (`PageDriver` with injectable host: bounded measurement, inline `scroll-behavior` snapshot/restore, scroll-and-settle with actual observed offsets and `UNSTABLE_LAYOUT` timeout, idempotent cleanup, 60 s worker-disconnect fail-safe) and `entrypoints/capture.ts` (WXT unlisted `capture.js` with job-bound message guard, `MEASURE`/`SCROLL_AND_SETTLE`/`CLEANUP` handlers, listener detach on cleanup or fail-safe). `lib/capture/__tests__/page-driver.test.ts` (11 tests) passes with tsc, ESLint, Prettier check, and `wxt build` emits `capture.js`.
 
 ## Risks and rollback
 
@@ -53,6 +53,6 @@ Implement the programmatically injected WXT unlisted page driver (`entrypoints/c
 
 Parts register: [003-0002-parts.md](003-0002-parts.md)
 
-- [ ] 001: Implement page/viewport/scroll measurement and reversible style snapshotting (~230 lines)
-- [ ] 002: Implement scroll-and-settle loop, actual observed offset reporting, idempotent finally-cleanup, and worker-disconnect fail-safe (~260 lines)
-- [ ] 003: Add Vitest tests for measurement, actual-offset reporting, style/scroll restoration, and disconnect fail-safe (~210 lines)
+- [x] 001: Implement page/viewport/scroll measurement and reversible style snapshotting (~230 lines)
+- [x] 002: Implement scroll-and-settle loop, actual observed offset reporting, idempotent finally-cleanup, and worker-disconnect fail-safe (~260 lines)
+- [x] 003: Add Vitest tests for measurement, actual-offset reporting, style/scroll restoration, and disconnect fail-safe (~210 lines)
