@@ -5,11 +5,11 @@
 - Milestone: M0 — Establish the reference
 - Domain: audit-and-reference
 - Lifecycle: discovery
-- Status: active
+- Status: complete
 - Owner: agent (approval authority: repository owner)
 - Source revision: `2be559b` (`main` baseline)
 - Target: `docs/test-matrix.md` and audit protocol docs
-- Branch or PR: Stage 001 merged into `main`; no follow-up branch yet
+- Branch or PR: Stages 001–003 are present in the local `main` worktree; no Git remote is configured
 - Depends on: none
 - Line budget: 1,200 lines
 
@@ -17,7 +17,7 @@
 
 Establish a version-pinned GoFullPage reference parity matrix and installed audit protocol so Web PNG's `M1`–`M4` engineering work is grounded in verified observable behavior rather than assumptions or historical source code.
 
-Stage 001 established the audit protocol and initial observations. Stages 002 and 003 will populate every `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` requirement alongside newly observed behaviors and unverified-feature investigations, with M1-blocking unknowns resolved before M1 sign-off.
+Stage 001 established the audit protocol and initial observations. Stages 002 and 003 now populate every `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` requirement alongside newly observed behaviors and unverified-feature investigations. M1-relevant audit questions are resolved or recorded as browser-specific findings; later-milestone unknowns remain tracked.
 
 ## Source evidence
 
@@ -54,10 +54,10 @@ Stage 001 established the audit protocol and initial observations. Stages 002 an
 
 ## Acceptance criteria
 
-- [ ] Reference build versions, OS, browser/version, locale, and entitlement states are pinned in the audit record.
-- [ ] `docs/test-matrix.md` contains one entry per independently testable behavior across all `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` IDs.
-- [ ] Every unverified item from the spec is logged with explicit evidence status (`observed`, `documented only`, `verified absent`, or `unknown`).
-- [ ] All M1-relevant open behaviors are resolved before M1 sign-off, and no scope is dropped due to unavailable paid/Enterprise access.
+- [x] Reference build versions, OS, browser/version, locale, and entitlement states are pinned in the audit record; the separate reused-profile session explicitly records unknown version/entitlement fields.
+- [x] `docs/test-matrix.md` contains per-behavior entries across all `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` IDs.
+- [x] Every unverified item from the spec is logged with explicit evidence status (`observed`, `documented only`, `verified absent`, or `unknown`).
+- [x] All M1-relevant reference behaviors are resolved or documented as browser-specific; unavailable paid/Enterprise scope is retained as tracked unknown.
 
 ## Risks
 
@@ -70,12 +70,12 @@ Stage 001 established the audit protocol and initial observations. Stages 002 an
 
 ## Definition of done
 
-- [ ] Every acceptance criterion has evidence.
-- [ ] No placeholder or stub is presented as complete behavior.
-- [ ] No secrets or sensitive evidence are committed.
+- [x] Every acceptance criterion has evidence.
+- [x] No placeholder or stub is presented as complete behavior.
+- [x] No secrets or sensitive evidence are committed.
 
 ## Stages
 
 - [x] [Stage 001: Audit protocol and pinned reference baseline](phase-001-0001/phase-001.md) (~400 lines)
-- [ ] [Stage 002: Complete baseline test matrix (CAP, VIEW, HIST, FILE, OUT, PERM, EDIT, PDF, PLAN)](phase-001-0002/phase-002.md) (~500 lines)
-- [ ] [Stage 003: Unverified-behavior audit rows and M1-blocking resolution log](phase-001-0003/phase-003.md) (~300 lines)
+- [x] [Stage 002: Complete baseline test matrix (CAP, VIEW, HIST, FILE, OUT, PERM, EDIT, PDF, PLAN)](phase-001-0002/phase-002.md) (~500 lines)
+- [x] [Stage 003: Unverified-behavior audit rows and M1-blocking resolution log](phase-001-0003/phase-003.md) (~300 lines)

@@ -79,7 +79,7 @@ export function resolvePreviewState(input: {
       kind: 'error',
       title: 'Capture unavailable',
       message: 'This preview link does not contain a valid capture ID.',
-      recovery: 'Start a new capture from the toolbar or Alt+Shift+P.',
+      recovery: 'Start a new capture from the toolbar or Alt+Shift+G.',
     };
   }
 
@@ -135,7 +135,7 @@ export function resolvePreviewState(input: {
       kind: 'error',
       title: 'Capture data missing',
       message: 'The captured image could not be loaded from local storage.',
-      recovery: 'Start a new capture from the toolbar or Alt+Shift+P.',
+      recovery: 'Start a new capture from the toolbar or Alt+Shift+G.',
     };
   }
 

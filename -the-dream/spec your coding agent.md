@@ -33,7 +33,7 @@ Each ID below is a Web PNG parity requirement or a behavior to verify before fin
 
 ### Capture engine
 
-- CAP-01 | Start capture by clicking the toolbar action or pressing Alt+Shift+P. The browser's extension shortcut settings let users change the binding. [1,2]
+- CAP-01 | Start capture by clicking the toolbar action or pressing the configured keyboard shortcut. GoFullPage 8.13 defaults to Alt+Shift+P; Chromium 159 reserves that key for tab groups on Windows/Linux, so Web PNG defaults to Alt+Shift+G on Chromium 159. The browser's extension shortcut settings let users change the binding. [1,2]
 - CAP-02 | Capture the current webpage by automatically scrolling down and across, sampling each visible region, and stitching the samples together. Capture progress is visible; the completed result opens in a new tab. [1,2]
 - CAP-03 | Identify nested scrollable regions, including email-style layouts; the changelog also records improvements for LLM chat UIs, including ChatGPT. These are compatibility improvements, not a universal chat guarantee. [1,2]
 - CAP-04 | Capture supported iframe and frameset contents with permission to scroll inside them. Publisher guidance says declining the iframe permission prevents capture on the page being viewed; other pages remain usable. [2,8]

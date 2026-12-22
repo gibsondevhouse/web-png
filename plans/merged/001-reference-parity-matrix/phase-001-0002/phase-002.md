@@ -1,7 +1,7 @@
 # Stage 002: Complete baseline test matrix (CAP, VIEW, HIST, FILE, OUT, PERM, EDIT, PDF, PLAN)
 
 - Campaign: [001](../001-plan.md)
-- Status: draft
+- Status: complete
 - Depends on: Stage 001
 - Line budget: 500 lines
 
@@ -36,7 +36,8 @@ Populate `docs/test-matrix.md` with one independently testable row per documente
 
 ## Evidence
 
-- _Pending execution._
+- Completed 2026-12-22: added independently testable rows for every baseline `CAP`–`PLAN` requirement in `docs/test-matrix.md`; direct observations cite `OBS-*`, documented-only behaviors cite publisher sources, and unverified outcomes remain `unknown`.
+- Validation: all required IDs appear in matrix rows with a Web PNG milestone and a manual or automated check; `npm run format:check` passes.
 
 ## Risks and rollback
 
@@ -47,6 +48,6 @@ Populate `docs/test-matrix.md` with one independently testable row per documente
 
 Parts register: [001-0002-parts.md](001-0002-parts.md)
 
-- [ ] 001: Add capture, preview, and history matrix rows (CAP-01..07, VIEW-01..04, HIST-01) (~180 lines)
-- [ ] 002: Add files, export, and permission matrix rows (FILE-01..03, OUT-01..03, PERM-01..03) (~170 lines)
-- [ ] 003: Add Premium editor, smart PDF, and account/Enterprise matrix rows (EDIT-01..04, PDF-01..02, PLAN-01..02) (~150 lines)
+- [x] 001: Add capture, preview, and history matrix rows (CAP-01..07, VIEW-01..04, HIST-01) (~180 lines)
+- [x] 002: Add files, export, and permission matrix rows (FILE-01..03, OUT-01..03, PERM-01..03) (~170 lines)
+- [x] 003: Add Premium editor, smart PDF, and account/Enterprise matrix rows (EDIT-01..04, PDF-01..02, PLAN-01..02) (~150 lines)

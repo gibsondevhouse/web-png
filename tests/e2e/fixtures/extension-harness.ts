@@ -90,7 +90,7 @@ async function launchExtension(baseUrl: string): Promise<ExtensionHarness> {
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webpng-e2e-'));
   const context = await chromium.launchPersistentContext(userDataDir, {
     channel: 'chromium',
-    headless: true,
+    headless: process.env.WEB_PNG_E2E_MANUAL_SHORTCUT !== '1',
     viewport: { ...FIXTURE_VIEWPORT },
     deviceScaleFactor: 1,
     acceptDownloads: true,

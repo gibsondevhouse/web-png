@@ -6,18 +6,18 @@ Runbook for the Campaign `004` Stage `003` packaged smoke test of the Milestone 
 
 Recorded run values (replace for each new run; the script prints them):
 
-| Item                    | Value                                                                 |
-| ----------------------- | --------------------------------------------------------------------- |
-| Run date                | 2026-12-21 local (UTC `2026-12-22T00:03Z`)                            |
-| Windows version         | Windows 11 Home `10.0.26300`                                          |
-| Chrome Stable version   | `159.0.8154.112`                                                      |
-| Chrome executable path  | `C:\Program Files\Google\Chrome\Application\chrome.exe`               |
-| Node.js / npm version   | Node `v24.22.3` / npm `10.9.4`                                        |
-| Release ZIP path        | `.output/web-png-0.1.0-chrome.zip`                                    |
-| Release ZIP size        | 20,834 bytes                                                          |
-| Release ZIP SHA-256     | `6b5129711cd15774daa2f85782865df71d31ff386bcd2ffa803fa36bafda833d`    |
-| Tester / approval owner | Agent run (Campaign 004 Stage 003); repository owner approval pending |
-| Result                  | 9/9 packaged checks `PASS`, exit 0                                    |
+| Item                    | Value                                                                     |
+| ----------------------- | ------------------------------------------------------------------------- |
+| Run date                | 2026-12-22 local (UTC `2026-12-22T05:12Z`)                                |
+| Windows version         | Windows 11 Home `10.0.26300`                                              |
+| Chrome Stable version   | `159.0.8154.112`                                                          |
+| Chrome executable path  | `C:\Program Files\Google\Chrome\Application\chrome.exe`                   |
+| Node.js / npm version   | Node `v24.22.3` / npm `10.9.4`                                            |
+| Release ZIP path        | `.output/web-png-0.1.0-chrome.zip`                                        |
+| Release ZIP size        | 20,832 bytes                                                              |
+| Release ZIP SHA-256     | `26171d5d1b71e2e2a43c52a0357546ccca4a0d9e7a0c1a300d00a2e834ab5daa`        |
+| Tester / approval owner | Agent run (Campaign 004 Stage 003); repository owner approved M1 sign-off |
+| Result                  | 9/9 packaged checks `PASS`, exit 0                                        |
 
 ## Automated run
 
@@ -25,7 +25,7 @@ Prerequisites:
 
 1. Windows 10 or 11 with Google Chrome Stable installed at the standard location (`C:\Program Files\Google\Chrome\Application\chrome.exe`) or pass `-ChromePath`.
 2. Node.js 22.12+ with `npm ci` completed in the repository.
-3. A fresh M1 release ZIP: run `npm run build` and `npm run zip` from the campaign branch.
+3. A fresh M1 release ZIP: run `npm run build` and `npm run zip` from the release-candidate worktree.
 
 Run from the repository root:
 
@@ -38,7 +38,7 @@ Optional parameters: `-ZipPath <path-to-zip>` selects a ZIP other than the newes
 What the script does:
 
 1. Extracts the release ZIP into a clean temporary directory (`%TEMP%\webpng-m1-smoke-<guid>\extension`).
-2. Runs `scripts/check-manifest-permissions.mjs` on the extracted `manifest.json` (MV3, permissions `activeTab` + `scripting` only, no host or optional permissions, no `default_popup`, command `capture-page` = `Alt+Shift+P`).
+2. Runs `scripts/check-manifest-permissions.mjs` on the extracted `manifest.json` (MV3, permissions `activeTab` + `scripting` only, no host or optional permissions, no `default_popup`, command `capture-page` = `Alt+Shift+G`).
 3. Launches the installed Windows Chrome Stable in headless mode with a clean temporary profile (`%TEMP%\webpng-smoke-profile-*`) and passes `--enable-unsafe-extension-debugging`.
 4. Loads the extracted release files with the DevTools Protocol command `Extensions.loadUnpacked` (branded Chrome 137+ ignores `--load-extension`).
 5. Serves deterministic local marker fixtures on `127.0.0.1` and runs the packaged checks below.
@@ -48,7 +48,7 @@ Expected checks (all must print `PASS`):
 
 | #   | Check                                                                 | Expected outcome                                                                                                                                                                                                      |
 | --- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Package loads in Chrome Stable with minimal manifest permissions      | Extension installs from the extracted ZIP, listeners register, runtime permissions are exactly `activeTab` + `scripting` with no origins, command declared as `Alt+Shift+P`.                                          |
+| 1   | Package loads in Chrome Stable with minimal manifest permissions      | Extension installs from the extracted ZIP, listeners register, runtime permissions are exactly `activeTab` + `scripting` with no origins, command declared as `Alt+Shift+G`.                                          |
 | 2   | One viewport capture produces 800x600 PNG with markers                | Toolbar action captures the 420 px fixture to an 800×600 PNG matching top and bottom marker rows; job is `ready`; source state is unchanged.                                                                          |
 | 3   | Long vertical capture stitches seams and restores scroll state        | 3000 px fixture starting at `scrollY` 420 with smooth scrolling produces an 800×3000 PNG with exact seam/top/bottom markers; original scroll position and scroll-behavior are restored.                               |
 | 4   | Uneven final stride capture and Save PNG download verify              | 1800 px fixture produces an 800×1800 PNG with last-stripe markers; `Save PNG` downloads `web-png-127.0.0.1-<date>-<time>.png` whose decoded pixels match the preview; no extra page opens and no permission is added. |
@@ -62,13 +62,13 @@ The script ends with `SMOKE PASS: 9/9 packaged checks passed on Chrome <version>
 
 ## Release owner sign-off checklist
 
-- [ ] The ZIP under test was built from the campaign branch with `npm run build` and `npm run zip`, and its SHA-256 is recorded above.
-- [ ] `scripts/smoke-windows-chrome.ps1` exited `0` and all 9 packaged checks printed `PASS`.
-- [ ] The manifest permission check passed on the extracted `manifest.json` (`activeTab`, `scripting` only).
-- [ ] The automated run showed no unexpected permission prompt or extra extension page.
-- [ ] Results and environment values are recorded in [docs/test-matrix.md](test-matrix.md).
-- [ ] Open release notes are reviewed: `Alt+Shift+P` is declared in the manifest but reported unassigned by Chrome 159 on Windows/Linux (reserved for tab groups; owner decision pending), and Campaign `001` M1-blocking reference audit items remain open before Milestone `M1` sign-off.
-- [ ] Repository owner approves Milestone `M1` sign-off in [plans/milestones.md](../plans/milestones.md).
+- [x] The ZIP under test was built from the current `main` worktree with `npm run build` and `npm run zip`, and its SHA-256 is recorded above.
+- [x] `scripts/smoke-windows-chrome.ps1` exited `0` and all 9 packaged checks printed `PASS`.
+- [x] The manifest permission check passed on the extracted `manifest.json` (`activeTab`, `scripting` only).
+- [x] The automated run showed no unexpected permission prompt or extra extension page.
+- [x] Results and environment values are recorded in [docs/test-matrix.md](test-matrix.md).
+- [x] Open release notes are reviewed: `Alt+Shift+G` was assigned and triggered by a real key press in headed Chromium 159; hosted GitHub CI was not run because no Git remote is configured, and the repository owner accepted local verification as sufficient.
+- [x] Repository owner approved Milestone `M1` sign-off in [plans/milestones.md](../plans/milestones.md).
 
 ## Notes and limits
 

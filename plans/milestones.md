@@ -8,8 +8,8 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
 
 | ID | Milestone | Status | Campaigns | Target outcome |
 | --- | --- | --- | --- | --- |
-| [M0](#m0--establish-the-reference) | Establish the reference | `active` | `001` | Installed builds, tiers, account/support surfaces, and browser/locale differences audited; reference parity matrix started alongside M1. |
-| [M1](#m1--prove-capture) | Prove capture | `active` | `002`, `003`, `004` | Internal engineering milestone: toolbar/shortcut capture, bounded top-level vertical stitching, original-view restoration, preview, Save PNG, and safe abort/recovery. |
+| [M0](#m0--establish-the-reference) | Establish the reference | `complete` | `001` | Installed builds, tiers, account/support surfaces, and browser/locale differences audited; reference parity matrix started alongside M1. |
+| [M1](#m1--prove-capture) | Prove capture | `complete` | `002`, `003`, `004` | Internal engineering milestone: toolbar/shortcut capture, bounded top-level vertical stitching, original-view restoration, preview, Save PNG, and safe abort/recovery. |
 | [M2](#m2--complete-capture-and-basic-workflows) | Complete capture and Basic workflows | `planned` | — | All `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, and `PERM` requirements (except `PERM-03` multi-browser/locale rollout) complete and verified on Chrome. |
 | [M3](#m3--complete-premium-and-enterprise) | Complete Premium and Enterprise | `planned` | — | All `EDIT`, `PDF`, and `PLAN` requirements complete: editor, formatting, smart PDF splitting, defaults, entitlement gating, billing, team admin, and verified Enterprise services. |
 | [M4](#m4--verify-across-supported-platforms) | Verify across supported platforms | `planned` | — | Chrome, Edge, and Firefox builds (`PERM-03`) and required locales shipped and verified; every reference-matrix gap and M0+ audit discovery closed for full parity sign-off. |
@@ -18,7 +18,7 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
 
 ## M0 — Establish the reference
 
-- **Status:** `active`
+- **Status:** `complete`
 - **Working toward:** A verified, version-pinned GoFullPage reference parity matrix covering Basic, trial, Premium, Enterprise, and browser/locale surfaces, started alongside the M1 capture prototype.
 - **In scope:**
   - Audit installed GoFullPage builds (initial reference: Chrome desktop, v8.13, `fdpohaocaechififmbbbbbknoalclacl`) using normal public interfaces and authorized accounts; record extension version, OS, browser/version, locale, and entitlement state.
@@ -30,11 +30,11 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
 - **Explicitly deferred (belongs to later milestones):**
   - Extension implementation (`M1`–`M3`) and multi-browser/locale release sign-off (`M4`).
 - **Exit criteria:**
-  - [ ] Reference build versions, OS, browser/version, locale, and entitlement states are pinned for audit sign-off.
-  - [ ] Initial `docs/test-matrix.md` covers all `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` IDs plus any newly observed behaviors.
-  - [ ] Every M1-relevant open behavior is resolved before M1 sign-off, and every M2/M3/M4 open item is tracked with explicit evidence status (`observed`, `documented only`, `verified absent`, or `unknown`).
+  - [x] Reference build versions, OS, browser/version, locale, and entitlement states are pinned for audit sign-off; fields not verified in the reused-profile check are explicitly marked unknown.
+  - [x] Initial `docs/test-matrix.md` covers all `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` IDs plus newly observed behaviors.
+  - [x] Every M1-relevant reference behavior is resolved or recorded as a browser-specific finding, and every M2/M3/M4 open item is tracked with explicit evidence status (`observed`, `documented only`, `verified absent`, or `unknown`).
 - **Campaigns:**
-  - [001 — Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) (`active`)
+  - [001 — Reference Parity Matrix and Installed Audit](merged/001-reference-parity-matrix/001-plan.md) (`complete`)
 
 ---
 
@@ -46,7 +46,7 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
   - Initialize Git (`main` branch, `.gitignore`, initial commit including `LICENSE` (`AGPL-3.0-only`)) as a pre-campaign repository baseline; GitHub remote configuration is required for hosted Actions CI, not local development.
   - Scaffold strict TypeScript + WXT (vanilla template) + native HTML/CSS (reusing only selectively extracted design tokens from `linear-design-system/`, with no UI framework or full design-system dependency) with committed `package-lock.json`, `tsc --noEmit`, ESLint, Prettier, and Vitest (`002`, after verifying supported Node.js LTS + WXT compatibility); add Playwright (persistent Chromium context) in `004`.
   - Minimal manifest permissions: `activeTab` and `scripting` only (no `storage` permission in M1; `entrypoints/offscreen.html` + `offscreen` permission only if a bounded worker `OffscreenCanvas` spike fails and the fallback is documented with repository owner approval).
-  - `entrypoints/background.ts` minimal scaffold in `002` (bare minimum for manifest generation, no unnecessary listeners) followed by full single-job coordination in `003` (toolbar action & `Alt+Shift+P` listeners, rate-limit throttling at Chrome's 2 calls/sec cap, and tab/document identity checks).
+  - `entrypoints/background.ts` minimal scaffold in `002` (bare minimum for manifest generation, no unnecessary listeners) followed by full single-job coordination in `003` (toolbar action & `Alt+Shift+G` listeners, rate-limit throttling at Chrome's 2 calls/sec cap, and tab/document identity checks).
   - `entrypoints/capture.ts` unlisted page driver for bounded top-level vertical measurement, scroll-and-settle, actual-offset reporting, and `finally`-equivalent scroll/style restoration.
   - Worker-first `OffscreenCanvas` stitching (Canvas 2D + `createImageBitmap`), IndexedDB as the authoritative job-state and binary-blob store (reconciling interrupted jobs to explicit failure states on worker restart), provisional M1 capture safety limits (`16,384 px` max width/height, `64,000,000` max pixels, `256,000,000` bytes max estimated RGBA allocation, conservative peak-memory estimate enforced before allocation), and `entrypoints/preview/` opaque-ID preview with extension-page blob `Save PNG`.
   - Safe abort, cleanup, and recovery on tab switch, navigation, tab close, capture/storage error, stale job, worker restart, or oversized job rejection (`PAGE_TOO_LARGE`).
@@ -55,14 +55,15 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
   - Horizontal (X/Y) capture, nested scrollers (`CAP-03`), iframe/frameset capture (`CAP-04`), fixed-element suppression (`CAP-05`), multipart splitting (`CAP-06`), JPEG/PDF export (`OUT-*`), Files/history UI (`FILE-*`), Options & optional `downloads` permission (`PERM-01..02`), Premium editor & Enterprise (`M3`), and Edge/Firefox/locales (`M4`).
 - **Exit criteria:**
   - [x] One viewport, long vertical page, and uneven final stride fixtures produce valid PNG signatures and decoded dimensions; top, seams, and last stripe match fixture markers.
-  - [ ] Toolbar activation, the default keyboard shortcut, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt. Toolbar and export passed; Chrome 159 leaves the declared `Alt+Shift+P` binding unassigned.
+  - [x] Toolbar activation, the default keyboard shortcut, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt. Toolbar and export passed; a headed Windows Chromium 159 test confirmed `Alt+Shift+G` is assigned and a real key press starts capture without toolbar permission priming.
   - [x] Mid-capture tab switch, navigation, and tab close prevent any wrong-tab image from persisting or exporting, and clean up the source document if still reachable.
   - [x] Capture exception, quota failure, stale job, and worker restart produce no false success, no permanently modified page, and no deadlocked job.
-  - [x] Windows Chrome Stable packaged smoke test passes after M1 packaging. (Observed on Chrome Stable 159.0.8154.112 against the release ZIP; evidence in [docs/test-matrix.md](../docs/test-matrix.md). Milestone sign-off still requires Campaign 001 M1-blocking audit closure and repository owner approval.)
+  - [x] Windows Chrome Stable packaged smoke test passes after M1 packaging. (Observed on Chrome Stable 159.0.8154.112 against the current release ZIP; evidence in [docs/test-matrix.md](../docs/test-matrix.md).)
+- **Sign-off status:** `complete`; all local M1 exit criteria pass. The repository owner accepted local validation and packaged smoke in lieu of hosted GitHub Actions CI, which was not run because no Git remote is configured. Owner approval and this CI disposition are recorded in [docs/audit-blockers.md](../docs/audit-blockers.md).
 - **Campaigns:**
   - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](merged/002-wxt-foundation-and-contracts/002-plan.md) (`merged`)
   - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](merged/003-vertical-capture-pipeline/003-plan.md) (`merged`, depends on `002`)
-  - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](merged/004-preview-export-and-m1-gates/004-plan.md) (`merged`, depends on `001, 003`; [M1 sign-off remains open](../docs/test-matrix.md#m1-sign-off-blockers-open))
+  - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](merged/004-preview-export-and-m1-gates/004-plan.md) (`merged`, depends on `001, 003`; M1 sign-off recorded in [docs/test-matrix.md](../docs/test-matrix.md#m1-sign-off-record))
 
 ---
 

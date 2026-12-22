@@ -10,7 +10,7 @@ export default defineConfig({
     commands: {
       'capture-page': {
         suggested_key: {
-          default: 'Alt+Shift+P',
+          default: 'Alt+Shift+G',
         },
         description: 'Capture full page',
       },

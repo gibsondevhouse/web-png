@@ -64,9 +64,9 @@ if (!manifest.action || typeof manifest.action !== 'object') {
 }
 
 const captureShortcut = manifest.commands?.['capture-page']?.suggested_key?.default;
-if (captureShortcut !== 'Alt+Shift+P') {
+if (captureShortcut !== 'Alt+Shift+G') {
   violations.push(
-    `Expected commands['capture-page'].suggested_key.default to be 'Alt+Shift+P', got ${JSON.stringify(captureShortcut)}`,
+    `Expected commands['capture-page'].suggested_key.default to be 'Alt+Shift+G', got ${JSON.stringify(captureShortcut)}`,
   );
 }
 
@@ -79,5 +79,5 @@ if (violations.length > 0) {
 }
 
 console.log(
-  `OK: ${manifestPath} verified (MV3, permissions=[${EXPECTED_PERMISSIONS.join(', ')}], command=Alt+Shift+P, no default_popup).`,
+  `OK: ${manifestPath} verified (MV3, permissions=[${EXPECTED_PERMISSIONS.join(', ')}], command=Alt+Shift+G, no default_popup).`,
 );

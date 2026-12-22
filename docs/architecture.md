@@ -4,7 +4,7 @@
 
 Milestone 1 (**Prove capture**) delivers a minimal Chrome desktop MV3 extension supporting:
 
-- One-click toolbar action and `Alt+Shift+P` keyboard command (`capture-page`).
+- One-click toolbar action and `Alt+Shift+G` keyboard command (`capture-page`).
 - Bounded top-level vertical capture and stitching of the active tab.
 - Restoration of original page scroll position and mutated styles.
 - An opaque preview tab opened only after cleanup and an atomic `ready` state commit.
@@ -31,7 +31,7 @@ Out of scope for M1: horizontal X/Y tiling, nested scrollers, cross-origin ifram
 ## M1 Permissions and Privacy
 
 - **MV3 manifest permissions:** `activeTab` and `scripting` only.
-- **Action and command:** `action.default_title` with no `default_popup`; `commands.capture-page` bound to `Alt+Shift+P`.
+- **Action and command:** `action.default_title` with no `default_popup`; `commands.capture-page` bound to `Alt+Shift+G`.
 - **Excluded in M1:** `downloads`, `storage`, `offscreen`, `tabs`, `webNavigation`, and all host permissions.
 - **Enforcement:** `scripts/check-manifest-permissions.mjs` verifies the built `.output/chrome-mv3/manifest.json` in CI. Any permission change requires atomic updates to `wxt.config.ts`, `scripts/check-manifest-permissions.mjs`, `docs/architecture.md`, and `CHANGELOG.md`.
 - **Privacy:** All capture data stays local in IndexedDB and extension memory. Runtime assets are bundled locally with no remote executable code. Logs must never include URL query strings, page titles, DOM snapshots, cookies, or pixel data.
@@ -40,11 +40,11 @@ Out of scope for M1: horizontal X/Y tiling, nested scrollers, cross-origin ifram
 
 - **Unit and contract tests:** Vitest (`npm test`, 89 tests across 6 files) covers contracts, geometry, storage, page driver, coordinator/compositor, and preview export helpers.
 - **Playwright E2E suite:** `tests/e2e/` runs against the built extension in `.output/chrome-mv3` using a persistent Chromium context (`channel: 'chromium'`, headless, 800×600, DPR 1) and a local HTTP server on an ephemeral `127.0.0.1` port that serves deterministic 1-px row-marker fixtures (one viewport, 3000 px long vertical, 1800 px uneven final stride, and a second 600 px page for tab-switch/navigation tests).
-  - `tests/e2e/capture-geometry.spec.ts` (5 tests): PNG signature/dimensions and marker rows at top, seams, stops, and bottom stripes; toolbar activation opens the preview only after `ready`, with no extra page or permission prompt; `Save PNG` download decodes to the same markers; `capture-page` command starts a capture and unknown commands are ignored.
+  - `tests/e2e/capture-geometry.spec.ts` (6 registered tests): PNG signature/dimensions and marker rows at top, seams, stops, and bottom stripes; toolbar activation opens the preview only after `ready`, with no extra page or permission prompt; `Save PNG` download decodes to the same markers; the headless command test validates dispatch and unknown-command handling; an opt-in headed test (`WEB_PNG_E2E_MANUAL_SHORTCUT=1`) checks actual `Alt+Shift+G` activation.
   - `tests/e2e/abort-and-recovery.spec.ts` (7 tests): mid-capture tab switch, navigation, and tab close; capture exception and IndexedDB quota failure; startup cleanup/reconciliation of seeded expired, stale, and interrupted jobs; worker restart mid-capture.
-  - The harness triggers the real toolbar action through the browser-level CDP `Extensions.triggerAction` on the tab target and waits for `action.onClicked.hasListeners()` and `commands.onCommand.hasListeners()` before triggering, because Chromium drops a click sent before listener registration. The command path replays `chrome.commands.onCommand.dispatch('capture-page')` in the service worker; it relies on the `activeTab` grant from an earlier real action click on the same tab.
+  - The harness triggers the real toolbar action through the browser-level CDP `Extensions.triggerAction` on the tab target and waits for `action.onClicked.hasListeners()` and `commands.onCommand.hasListeners()` before triggering, because Chromium drops a click sent before listener registration. The default headless command test replays `chrome.commands.onCommand.dispatch('capture-page')` in the service worker after a toolbar grant. A separate opt-in headed test uses an actual `Alt+Shift+G` key press with no toolbar permission priming.
   - Fault injection patches service-worker globals (`chrome.tabs.captureVisibleTab`, `IDBObjectStore.prototype.put` for the `blobs` store) and kills the worker through CDP `Target.closeTarget`; the restarted worker's state is read through the preview page.
-  - **Chromium 159 shortcut finding:** Chromium reserves `Alt+Shift+P` (and `Alt+Shift+C/X/Z/W`) for tab groups on Windows/Linux, so `chrome.commands.getAll()` reports `shortcut: ""` even though the manifest declares `Alt+Shift+P`. The manifest is unchanged for GoFullPage parity; the E2E test records the Chrome-assigned shortcut in a `chrome-assigned-shortcut` annotation. Owner decision is pending.
+  - **Chromium 159 shortcut finding:** Chromium reserves `Alt+Shift+P` for tab groups on Windows/Linux. Web PNG uses `Alt+Shift+G`; a headed Windows Chromium test confirmed Chrome assigned it and a real key press started capture without toolbar permission priming. The automated headless suite separately exercises the command listener.
   - **Driver timing notes:** Blink can use a stale computed `scroll-behavior` for `window.scrollTo()` in the same task as an inline style change, so the driver resolves `getComputedStyle(root).scrollBehavior` before scrolling. After a settled scroll, the driver waits two animation frames (bounded 250 ms fallback for hidden tabs) before returning, because `captureVisibleTab` reads the last presented frame and can return the pre-scroll frame. The settled offset must be within 1 px of the clamped stop; pages that cannot reach a planned stop (for example, mandatory scroll snapping) fail closed with `UNSTABLE_LAYOUT` after the scroll timeout.
 - **CI:** `.github/workflows/ci.yml` runs typecheck, lint, format check, unit tests, build, zip, manifest permission check, `npx playwright install --with-deps chromium`, and `npm run test:e2e`.
 

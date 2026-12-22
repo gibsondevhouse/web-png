@@ -5,7 +5,7 @@ import { createChromeCaptureBrowserAdapter } from '../lib/capture/browser-adapte
 import { CaptureCoordinator } from '../lib/capture/coordinator';
 import { CaptureJobStore } from '../lib/storage/jobs';
 
-// M1 background coordinator: toolbar action and Alt+Shift+P start one capture job at a time.
+// M1 background coordinator: toolbar action and Alt+Shift+G start one capture job at a time.
 export default defineBackground(() => {
   const store = new CaptureJobStore();
   const coordinator = new CaptureCoordinator({

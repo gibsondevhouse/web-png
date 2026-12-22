@@ -467,11 +467,11 @@ async function main() {
       assert.deepEqual(info.manifest.optional_host_permissions ?? [], []);
       assert.equal(info.manifest.action?.default_title, 'Capture full page');
       assert.equal(info.manifest.action?.default_popup, undefined);
-      assert.equal(info.manifest.commands?.['capture-page']?.suggested_key?.default, 'Alt+Shift+P');
+      assert.equal(info.manifest.commands?.['capture-page']?.suggested_key?.default, 'Alt+Shift+G');
       assert.deepEqual(info.permissions, { permissions: ['activeTab', 'scripting'], origins: [] });
       const command = info.commands.find((entry) => entry.name === 'capture-page');
       assert.equal(command?.description, 'Capture full page');
-      return `extension ${id} v${info.manifest.version}, permissions [activeTab, scripting], Alt+Shift+P assigned="${command?.shortcut ?? ''}"`;
+      return `extension ${id} v${info.manifest.version}, permissions [activeTab, scripting], Alt+Shift+G assigned="${command?.shortcut ?? ''}"`;
     });
 
     await check('One viewport capture produces 800x600 PNG with markers', async () => {

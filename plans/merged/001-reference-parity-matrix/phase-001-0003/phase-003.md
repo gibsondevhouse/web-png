@@ -1,7 +1,7 @@
 # Stage 003: Unverified-behavior audit rows and M1-blocking resolution log
 
 - Campaign: [001](../001-plan.md)
-- Status: draft
+- Status: complete
 - Depends on: Stage 002
 - Line budget: 300 lines
 
@@ -39,7 +39,8 @@ Add explicit investigation rows for all unverified behaviors listed in the speci
 
 ## Evidence
 
-- _Pending execution._
+- Completed 2026-12-22: added an investigation register covering every unverified behavior in the specification and created [docs/audit-blockers.md](../../../../docs/audit-blockers.md) to separate M1 findings from later-milestone access and platform gaps.
+- Validation: every investigation is marked `unknown` or `documented only` with a concrete resolution step; paid/Enterprise limitations remain tracked, and no item was marked absent without evidence.
 
 ## Risks and rollback
 
@@ -50,5 +51,5 @@ Add explicit investigation rows for all unverified behaviors listed in the speci
 
 Parts register: [001-0003-parts.md](001-0003-parts.md)
 
-- [ ] 001: Add unverified-behavior investigation rows to docs/test-matrix.md (~160 lines)
-- [ ] 002: Record M1-blocking audit resolutions and tracked paid/Enterprise blockers in docs/audit-blockers.md (~140 lines)
+- [x] 001: Add unverified-behavior investigation rows to docs/test-matrix.md (~160 lines)
+- [x] 002: Record M1-blocking audit resolutions and tracked paid/Enterprise blockers in docs/audit-blockers.md (~140 lines)

@@ -23,6 +23,8 @@ import {
   waitForPreviewReady,
 } from './fixtures/extension-harness';
 
+const testManualShortcut = process.env.WEB_PNG_E2E_MANUAL_SHORTCUT === '1' ? test : test.skip;
+
 test('one viewport fixture produces 800×600 PNG with top and bottom markers', async ({
   extension,
 }) => {
@@ -201,10 +203,8 @@ test('capture-page command starts a capture and unknown commands are ignored', a
   const firstJob = firstStore.jobs[0]!;
   expect(firstJob.state).toBe('ready');
 
-  // The manifest declares Alt+Shift+P and Chrome lists the command. Chromium 159 reserves
-  // Alt+Shift+P for tab groups on Windows/Linux, so record the binding Chrome assigned.
   const info = await readExtensionInfo(extension);
-  expect(info.manifest.commands?.['capture-page']?.suggested_key?.default).toBe('Alt+Shift+P');
+  expect(info.manifest.commands?.['capture-page']?.suggested_key?.default).toBe('Alt+Shift+G');
   const command = info.commands.find((entry) => entry.name === 'capture-page');
   expect(command?.description).toBe('Capture full page');
   const assigned = command?.shortcut;
@@ -213,7 +213,6 @@ test('capture-page command starts a capture and unknown commands are ignored', a
     description: assigned === undefined || assigned === '' ? 'unassigned' : assigned,
   });
 
-  // The earlier real action click granted activeTab for this tab, which the command path needs.
   await source.bringToFront();
   await dispatchCommand(extension, 'not-a-command');
   await new Promise((resolve) => setTimeout(resolve, 500));
@@ -245,3 +244,34 @@ test('capture-page command starts a capture and unknown commands are ignored', a
     computedScrollBehavior: 'auto',
   });
 });
+
+testManualShortcut(
+  'actual Alt+Shift+G activation captures without toolbar priming',
+  async ({ extension }) => {
+    const source = await openFixture(extension, UNEVEN_FINAL_STRIDE.path);
+    const info = await readExtensionInfo(extension);
+    expect(info.manifest.commands?.['capture-page']?.suggested_key?.default).toBe('Alt+Shift+G');
+    expect(info.commands.find((entry) => entry.name === 'capture-page')?.shortcut).toBe(
+      'Alt+Shift+G',
+    );
+
+    await source.bringToFront();
+    const preview = await waitForPreview(extension, { timeoutMs: 60_000 });
+    await waitForPreviewReady(preview);
+
+    const store = await readStore(extension.sw);
+    expect(store.jobs.map((job) => job.state)).toEqual(['ready']);
+    const job = store.jobs[0]!;
+    expect(jobIdFromPreviewUrl(preview)).toBe(job.jobId);
+    expect(store.blobs.map((blob) => blob.jobId)).toEqual([job.jobId]);
+    expect((await readExtensionInfo(extension)).permissions).toEqual({
+      permissions: ['activeTab', 'scripting'],
+      origins: [],
+    });
+    expect(await readSourceState(source)).toEqual({
+      scrollY: 0,
+      inlineScrollBehavior: '',
+      computedScrollBehavior: 'auto',
+    });
+  },
+);

@@ -52,6 +52,14 @@ Current pinned session (2026-12-21):
 - Reference: GoFullPage `8.13`, CRX3 package (917,839 bytes) fetched from Chrome Web Store, public key derives `fdpohaocaechififmbbbbbknoalclacl`; loaded in an isolated fresh profile.
 - Fixture: local HTTP page with a title bar, 140 labeled color rows (60 px plus padding and border each), and a labeled bottom bar; rendered scroll height `10,769 px`; viewport `1264 × 765 px` at DPR 1.
 
+Additional reused-profile UI check (2026-12-21):
+
+- Reference: GoFullPage `8.13`, extension ID `fdpohaocaechififmbbbbbknoalclacl`, on a synthetic local HTTP fixture with 100 labeled rows.
+- Browser and locale: installed Chrome, English; exact browser version was not recorded for this session.
+- Profile and entitlement: reused user profile; GoFullPage sign-in and entitlement state were not verified. Do not merge this session into the fresh-profile Basic baseline above.
+- Observed: Options showed PNG selected, JPG available, US Letter portrait as the PDF size, Premium PDF controls disabled, blank Downloads directory, Save as off, Auto-download off, and Fit copies to Google Docs limits on. The Permissions section showed its optional-permission explanation.
+- Shortcut: a real `Alt+Shift+P` press invoked Chromium tab-group behavior instead of GoFullPage on the synthetic page. The resulting synced group was left intact. This is an observed browser/profile conflict, not evidence that the publisher command is absent in all environments.
+
 ## Evidence status definitions
 
 Use exactly one status per matrix row:
