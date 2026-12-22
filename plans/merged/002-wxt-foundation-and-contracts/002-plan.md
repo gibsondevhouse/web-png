@@ -5,7 +5,7 @@
 - Milestone: M1 — Prove capture
 - Domain: extension-and-capture
 - Lifecycle: architecture
-- Status: pr-ready
+- Status: merged
 - Owner: agent (approval authority: repository owner)
 - Source revision: `2be559b` (`main` baseline)
 - Target: repo root config, `wxt.config.ts`, minimal stub `entrypoints/background.ts`, `lib/capture/`, `lib/imaging/`, `.github/workflows/`, `docs/architecture.md`, `CHANGELOG.md`

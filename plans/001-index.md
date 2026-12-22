@@ -18,20 +18,20 @@ Next free campaign ID: **005**
 
 | ID | Milestone | Plan | State | Depends on |
 | --- | --- | --- | --- | --- |
-| 001 | M0 | [Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) | draft | none |
+| 001 | M0 | [Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) | active | none |
 
 ## Extension & Capture
 
 | ID | Milestone | Plan | State | Depends on |
 | --- | --- | --- | --- | --- |
-| 002 | M1 | [WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | pr-ready | none |
-| 003 | M1 | [Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) | pr-ready | 002 |
+| 002 | M1 | [WXT Foundation, Shared Contracts, and Stitch Geometry](merged/002-wxt-foundation-and-contracts/002-plan.md) | merged | none |
+| 003 | M1 | [Vertical Capture Engine, Compositor, and IndexedDB Storage](merged/003-vertical-capture-pipeline/003-plan.md) | merged | 002 |
 
 ## UI, Export & Editor
 
 | ID | Milestone | Plan | State | Depends on |
 | --- | --- | --- | --- | --- |
-| 004 | M1 | [Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) | pr-ready | 001, 003 |
+| 004 | M1 | [Opaque Preview Tab, Save PNG, and M1 Release Gates](merged/004-preview-export-and-m1-gates/004-plan.md) | merged | 001, 003 |
 
 ## Services & Entitlements
 

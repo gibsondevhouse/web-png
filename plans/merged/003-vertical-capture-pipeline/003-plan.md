@@ -5,7 +5,7 @@
 - Milestone: M1 — Prove capture
 - Domain: extension-and-capture
 - Lifecycle: implementation
-- Status: pr-ready
+- Status: merged
 - Owner: agent (approval authority: repository owner)
 - Source revision: `a21f8cd` (Campaign 002 `pr-ready` head; branch stacked on `campaign/002-wxt-foundation-and-contracts`)
 - Target: `entrypoints/background.ts`, `entrypoints/capture.ts`, optional `entrypoints/offscreen.html`, `lib/imaging/`, `lib/storage/`

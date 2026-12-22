@@ -34,7 +34,7 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
   - [ ] Initial `docs/test-matrix.md` covers all `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` IDs plus any newly observed behaviors.
   - [ ] Every M1-relevant open behavior is resolved before M1 sign-off, and every M2/M3/M4 open item is tracked with explicit evidence status (`observed`, `documented only`, `verified absent`, or `unknown`).
 - **Campaigns:**
-  - [001 — Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) (`draft`)
+  - [001 — Reference Parity Matrix and Installed Audit](active/001-reference-parity-matrix/001-plan.md) (`active`)
 
 ---
 
@@ -55,14 +55,14 @@ Source specification: [spec your coding agent.md](../-the-dream/spec%20your%20co
   - Horizontal (X/Y) capture, nested scrollers (`CAP-03`), iframe/frameset capture (`CAP-04`), fixed-element suppression (`CAP-05`), multipart splitting (`CAP-06`), JPEG/PDF export (`OUT-*`), Files/history UI (`FILE-*`), Options & optional `downloads` permission (`PERM-01..02`), Premium editor & Enterprise (`M3`), and Edge/Firefox/locales (`M4`).
 - **Exit criteria:**
   - [x] One viewport, long vertical page, and uneven final stride fixtures produce valid PNG signatures and decoded dimensions; top, seams, and last stripe match fixture markers.
-  - [x] Toolbar activation, `Alt+Shift+P` command, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt.
+  - [ ] Toolbar activation, the default keyboard shortcut, and `Save PNG` open preview only when ready, produce a decodable PNG, and trigger no unexpected permission prompt. Toolbar and export passed; Chrome 159 leaves the declared `Alt+Shift+P` binding unassigned.
   - [x] Mid-capture tab switch, navigation, and tab close prevent any wrong-tab image from persisting or exporting, and clean up the source document if still reachable.
   - [x] Capture exception, quota failure, stale job, and worker restart produce no false success, no permanently modified page, and no deadlocked job.
   - [x] Windows Chrome Stable packaged smoke test passes after M1 packaging. (Observed on Chrome Stable 159.0.8154.112 against the release ZIP; evidence in [docs/test-matrix.md](../docs/test-matrix.md). Milestone sign-off still requires Campaign 001 M1-blocking audit closure and repository owner approval.)
 - **Campaigns:**
-  - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) (`pr-ready`, on `campaign/002-wxt-foundation-and-contracts`)
-  - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) (`pr-ready`, depends on `002`; on `campaign/003-vertical-capture-pipeline`, stacked on `002`)
-  - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](active/004-preview-export-and-m1-gates/004-plan.md) (`pr-ready`, depends on `001, 003`; all stages `push-ready` on `campaign/004-preview-export-and-m1-gates`, stacked on `003`; M1 sign-off pending owner approval and Campaign 001 audit closure)
+  - [002 — WXT Foundation, Shared Contracts, and Stitch Geometry](merged/002-wxt-foundation-and-contracts/002-plan.md) (`merged`)
+  - [003 — Vertical Capture Engine, Compositor, and IndexedDB Storage](merged/003-vertical-capture-pipeline/003-plan.md) (`merged`, depends on `002`)
+  - [004 — Opaque Preview Tab, Save PNG, and M1 Release Gates](merged/004-preview-export-and-m1-gates/004-plan.md) (`merged`, depends on `001, 003`; [M1 sign-off remains open](../docs/test-matrix.md#m1-sign-off-blockers-open))
 
 ---
 

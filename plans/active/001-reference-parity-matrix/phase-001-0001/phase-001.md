@@ -1,7 +1,7 @@
 # Stage 001: Audit protocol and pinned reference baseline
 
 - Campaign: [001](../001-plan.md)
-- Status: draft
+- Status: merged
 - Depends on: none
 - Line budget: 400 lines
 
@@ -40,7 +40,9 @@ Establish the installed GoFullPage audit protocol and initialize `docs/test-matr
 
 ## Evidence
 
-- _Pending execution._
+- Part 001 (2026-12-21): [audit-protocol.md](../../../../docs/audit-protocol.md) covers reference identity, rules of engagement, environment pinning, evidence status definitions, all ten surface checklists, observation procedure, matrix recording rules, and prohibited actions.
+- Part 002 (2026-12-21): [test-matrix.md](../../../../docs/test-matrix.md) contains the pinned baseline (GoFullPage `8.13`, Windows 11 Home `10.0.26300`, Chrome for Testing `159.0.8154.6`, English, Basic signed out), the required column schema, the evidence legend, initial observation record `OBS-01`–`OBS-17` from the installed 8.13 Basic audit, open verification items, and the tracked paid-tier blocker.
+- Validation: relative links resolve; Markdown tables render; required columns and all four evidence statuses are defined; paid and Enterprise surfaces are recorded as `unknown`, not `verified absent`.
 
 ## Risks and rollback
 
@@ -51,5 +53,5 @@ Establish the installed GoFullPage audit protocol and initialize `docs/test-matr
 
 Parts register: [001-0001-parts.md](001-0001-parts.md)
 
-- [ ] 001: Author installed audit protocol and safety rules (~200 lines)
-- [ ] 002: Initialize docs/test-matrix.md schema, pinned reference header, and evidence legend (~200 lines)
+- [x] 001: Author installed audit protocol and safety rules (~200 lines)
+- [x] 002: Initialize docs/test-matrix.md schema, pinned reference header, and evidence legend (~200 lines)

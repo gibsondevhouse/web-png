@@ -5,11 +5,11 @@
 - Milestone: M0 — Establish the reference
 - Domain: audit-and-reference
 - Lifecycle: discovery
-- Status: draft
+- Status: active
 - Owner: agent (approval authority: repository owner)
-- Source revision: N/A (git not yet initialized)
+- Source revision: `2be559b` (`main` baseline)
 - Target: `docs/test-matrix.md` and audit protocol docs
-- Branch or PR: `campaign/001-reference-parity-matrix`
+- Branch or PR: Stage 001 merged into `main`; no follow-up branch yet
 - Depends on: none
 - Line budget: 1,200 lines
 
@@ -17,7 +17,7 @@
 
 Establish a version-pinned GoFullPage reference parity matrix and installed audit protocol so Web PNG's `M1`–`M4` engineering work is grounded in verified observable behavior rather than assumptions or historical source code.
 
-Once merged, `docs/test-matrix.md` will track every `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` requirement alongside newly observed behaviors and unverified-feature investigations, with M1-blocking unknowns resolved before M1 sign-off.
+Stage 001 established the audit protocol and initial observations. Stages 002 and 003 will populate every `CAP`, `VIEW`, `HIST`, `FILE`, `OUT`, `PERM`, `EDIT`, `PDF`, and `PLAN` requirement alongside newly observed behaviors and unverified-feature investigations, with M1-blocking unknowns resolved before M1 sign-off.
 
 ## Source evidence
 
@@ -76,6 +76,6 @@ Once merged, `docs/test-matrix.md` will track every `CAP`, `VIEW`, `HIST`, `FILE
 
 ## Stages
 
-- [ ] [Stage 001: Audit protocol and pinned reference baseline](phase-001-0001/phase-001.md) (~400 lines)
+- [x] [Stage 001: Audit protocol and pinned reference baseline](phase-001-0001/phase-001.md) (~400 lines)
 - [ ] [Stage 002: Complete baseline test matrix (CAP, VIEW, HIST, FILE, OUT, PERM, EDIT, PDF, PLAN)](phase-001-0002/phase-002.md) (~500 lines)
 - [ ] [Stage 003: Unverified-behavior audit rows and M1-blocking resolution log](phase-001-0003/phase-003.md) (~300 lines)

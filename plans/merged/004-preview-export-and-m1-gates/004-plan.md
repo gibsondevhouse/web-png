@@ -5,8 +5,8 @@
 - Milestone: M1 — Prove capture
 - Domain: ui-export-and-editor
 - Lifecycle: validation
-- Status: pr-ready
-- Release sign-off: pending repository owner approval and Campaign `001` M1-blocking audit closure (Stage 003 evidence recorded)
+- Status: merged
+- Release sign-off: pending [M1 blocker closure](../../../docs/test-matrix.md#m1-sign-off-blockers-open) (Stage 003 evidence recorded)
 - Owner: agent (approval authority: repository owner)
 - Source revision: `e632eb0` (`campaign/003-vertical-capture-pipeline`)
 - Target: `entrypoints/preview/`, `lib/export/`, Playwright fixtures & E2E suite, Windows Chrome Stable smoke test
