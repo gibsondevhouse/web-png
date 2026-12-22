@@ -24,7 +24,7 @@ Next free campaign ID: **005**
 
 | ID | Milestone | Plan | State | Depends on |
 | --- | --- | --- | --- | --- |
-| 002 | M1 | [WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | draft | none |
+| 002 | M1 | [WXT Foundation, Shared Contracts, and Stitch Geometry](active/002-wxt-foundation-and-contracts/002-plan.md) | active | none |
 | 003 | M1 | [Vertical Capture Engine, Compositor, and IndexedDB Storage](active/003-vertical-capture-pipeline/003-plan.md) | draft | 002 |
 
 ## UI, Export & Editor
