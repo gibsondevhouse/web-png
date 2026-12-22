@@ -4,6 +4,9 @@
 .output/
 .wxt/
 coverage/
+test-results/
+playwright-report/
+blob-report/
 linear-design-system/
 node_modules/
 plans/

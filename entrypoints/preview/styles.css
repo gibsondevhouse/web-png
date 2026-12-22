@@ -1,0 +1,144 @@
+:root {
+  color-scheme: dark;
+  --bg-canvas: lch(2.595% 0.4 272 / 1);
+  --bg-surface: lch(5.52% 0.4 272);
+  --bg-elevated: lch(9.232% 0.85 272);
+  --text-primary: lch(100% 0 272 / 1);
+  --text-secondary: lch(90.451% 1.2 272 / 1);
+  --text-tertiary: lch(61.803% 1.2 272 / 1);
+  --border-primary: lch(14.16% 1.48 272 / 1);
+  --accent-primary: #5e69d1;
+  --accent-hover: #636fd7;
+  --focus-ring: #6f7ffe;
+  --error-border: #d9534f;
+  --error-bg: rgba(217, 83, 79, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.stage {
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-panel {
+  width: 100%;
+  max-width: 560px;
+  padding: 20px 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+}
+
+.status-panel--error {
+  border-color: var(--error-border);
+  background: var(--error-bg);
+}
+
+.status-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.status-message,
+.status-recovery {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.status-recovery {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+}
+
+.preview-frame {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.preview-image {
+  display: block;
+  max-width: none;
+  height: auto;
+}
